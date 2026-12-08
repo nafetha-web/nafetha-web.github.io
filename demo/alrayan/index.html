@@ -38,7 +38,7 @@
 html[lang=en]{--disp:var(--d-en);--body:var(--b-en)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;padding-block:0 100px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:clip;padding-block:0 100px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background-image:radial-gradient(90% 40% at 80% 0,rgba(20,176,105,.25),transparent 70%),radial-gradient(70% 30% at 0 38%,rgba(239,188,90,.10),transparent 70%),radial-gradient(80% 30% at 100% 75%,rgba(20,176,105,.15),transparent 70%)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 img{max-width:100%;display:block}
@@ -136,7 +136,7 @@ html[lang=en] .big-en{font-family:var(--b-ar);font-size:clamp(18px,5vw,26px)}
 .pk .e{font:600 13px/1.2 var(--b-en);color:var(--mute);direction:ltr}
 
 /* catalogue */
-.find{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:40;margin:0 -16px;padding:10px 16px 8px;background:linear-gradient(rgba(6,19,12,.95) 82%,transparent)}
+.find{position:relative;z-index:1;margin:0 -16px;padding:10px 16px 8px;background:linear-gradient(rgba(6,19,12,.95) 82%,transparent)}
 .find input{width:100%;min-height:50px;border-radius:16px;border:1px solid var(--edge);background:var(--glass);padding:0 18px;font-size:16px}
 .find input::placeholder{color:var(--mute)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
@@ -200,8 +200,25 @@ footer img{height:64px;width:64px;border-radius:50%;box-shadow:0 0 0 2px var(--g
 footer small{font-size:13px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--cream);color:#10241a;font-weight:800;border-radius:99px;padding:8px 20px;z-index:80;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* floating departments bar */
+#shop{scroll-margin-top:170px}
+.fdep{position:fixed;z-index:46;top:calc(env(safe-area-inset-top,0px) + 116px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));max-width:1060px;margin:0 auto;
+  border:1px solid rgba(239,188,90,.35);border-radius:999px;background:rgba(8,26,17,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 18px 40px -14px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.04) inset,0 0 30px -10px rgba(20,176,105,.6);
+  opacity:0;transform:translateY(-16px) scale(.97);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.2,1)}
+.fdep.on{opacity:1;transform:none;pointer-events:auto;animation:fbob 6s ease-in-out .4s infinite}
+@keyframes fbob{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+.fdep>div{display:flex;gap:6px;overflow-x:auto;padding:6px;scrollbar-width:none;scroll-behavior:smooth}
+.fdep>div::-webkit-scrollbar{display:none}
+.fdep button{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1px solid transparent;background:transparent;font-weight:800;font-size:14px;white-space:nowrap;color:var(--cream)}
+html[dir=rtl] .fdep button{padding:0 6px 0 14px}
+.fdep button i{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:0 0 32px;display:grid;place-items:center;font-style:normal;font-size:18px;background:var(--bg2);box-shadow:0 0 0 2px rgba(239,188,90,.7)}
+.fdep button i img{width:100%;height:100%;object-fit:cover}
+.fdep button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1c1405;box-shadow:0 6px 16px -6px rgba(239,188,90,.8)}
+.fdep button[aria-pressed="true"] i{box-shadow:0 0 0 2px #1c1405}
+
 /* offer ribbon + status */
-.offer{margin:0 -16px;background:linear-gradient(90deg,rgba(239,188,90,.18),rgba(20,176,105,.18));border-bottom:1px solid var(--edge);overflow:hidden;position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:45}
+.offer{margin:0 -16px;background:linear-gradient(90deg,rgba(239,188,90,.18),rgba(20,176,105,.18)),#081a11;border-bottom:1px solid var(--edge);overflow:hidden;position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:45}
 .offer div{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;font-weight:700;font-size:14px;transition:opacity .35s,transform .35s}
 .offer b{flex:0 0 auto;background:var(--gold);color:#1c1405;border-radius:99px;padding:0 10px;font-size:12px}
 .offer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -280,6 +297,7 @@ html[dir=ltr] .pk .hotb{transform:translateX(-50%)}
     </div>
   </header>
   <div class="offer" aria-live="polite"><div id="offer"></div></div>
+  <nav class="fdep" id="fdep" aria-label="Departments"><div id="fdepIn"></div></nav>
 
   <section class="hero">
     <canvas id="dust" aria-hidden="true"></canvas>
@@ -563,6 +581,13 @@ document.addEventListener('pointermove',e=>{
 
 
 /* departments */
+function drawFdep(){
+  $('#fdepIn').innerHTML=DATA.map(([dn,de],i)=>`<button type="button" data-d="${i}" aria-pressed="${i===dept}"><i>${TILE[dn]?`<img src="${BIG(TILE[dn])}" alt="" loading="lazy">`:ICON[dn]}</i>${L==='ar'?dn:de}</button>`).join('');
+}
+$('#fdepIn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dept=+b.dataset.d;sub=-1;$('#q').value='';drawShop();$('#shop').scrollIntoView()});
+(function(){let past=false,end=false;const fd=$('#fdep');const up=()=>fd.classList.toggle('on',past&&!end);
+  new IntersectionObserver(es=>{const e=es[0];past=!e.isIntersecting&&e.boundingClientRect.top<0;up()}).observe($('#depts'));
+  new IntersectionObserver(es=>{end=es[0].isIntersecting;up()}).observe(document.querySelector('footer'));})();
 function drawDepts(){
   $('#depts').innerHTML=DATA.map(([dn,de],i)=>`<button class="dp" type="button" data-d="${i}" aria-pressed="${i===dept}"><div class="im">${TILE[dn]?`<img src="${BIG(TILE[dn])}" alt="" loading="lazy" decoding="async">`:ICON[dn]}</div><h3>${L==='ar'?dn:de}</h3><span class="e">${L==='ar'?de:dn}</span><p>${T('dtx')[dn]||''}</p></button>`).join('');
 }
@@ -588,7 +613,8 @@ $('#rail').addEventListener('scroll',()=>requestAnimationFrame(flow),{passive:tr
 let shopList=[],shown=0;
 function drawShop(){
   const [dn,de,subs]=DATA[dept],q=$('#q').value.trim().toLowerCase();
-  document.querySelectorAll('.dp').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===dept)));
+  document.querySelectorAll('.dp,#fdepIn button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===dept)));
+  const fa=$('#fdepIn button[aria-pressed="true"]');if(fa){const w=$('#fdepIn');w.scrollTo({left:fa.offsetLeft-(w.clientWidth-fa.offsetWidth)/2})}
   $('#eye').textContent=q?(L==='ar'?'Search':'بحث'):(L==='ar'?de:dn);
   $('#dname').textContent=q?T('res'):(L==='ar'?dn:de);
   $('#dsub').textContent=q?T('resS'):T('dtx')[dn];
@@ -753,7 +779,7 @@ function applyLang(){
   $('#mq').innerHTML=Array(2).fill(T('mq').map(t=>`<span>${t}</span>`).join('')).join('');
   $('#wDay').innerHTML=`<option value="0">${T('today')}</option><option value="1">${T('tmrw')}</option>`;if(when)fillTimes();
   document.title=L==='ar'?'ماركت الريان · Al Rayyan Market':'Al Rayyan Market · ماركت الريان';
-  drawDepts();drawPicks();drawShop();drawOffer();drawStatus();drawAgain();drawRewards();render();
+  drawDepts();drawFdep();drawPicks();drawShop();drawOffer();drawStatus();drawAgain();drawRewards();render();
 }
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';ls.set('ry_lang',L);applyLang()};
 applyLang();
