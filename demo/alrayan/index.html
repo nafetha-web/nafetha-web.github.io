@@ -200,6 +200,16 @@ footer img{height:64px;width:64px;border-radius:50%;box-shadow:0 0 0 2px var(--g
 footer small{font-size:13px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--cream);color:#10241a;font-weight:800;border-radius:99px;padding:8px 20px;z-index:80;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+/* fixed WhatsApp button */
+.wafab{position:fixed;z-index:56;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#2FE07F,#14A452);box-shadow:0 12px 28px -8px rgba(20,164,82,.8),0 0 0 3px rgba(6,19,12,.9);transition:bottom .35s cubic-bezier(.2,.9,.2,1),transform .15s}
+.wafab:active{transform:scale(.92)}
+.wafab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #2FE07F;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+.wafab svg{width:31px;height:31px}
+body.docked .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
 /* floating departments bar */
 #shop{scroll-margin-top:170px}
 .fdep{position:fixed;z-index:46;top:calc(env(safe-area-inset-top,0px) + 116px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));max-width:1060px;margin:0 auto;
@@ -390,6 +400,7 @@ html[dir=ltr] .pk .hotb{transform:translateX(-50%)}
 </div>
 
 <div class="dock" id="dock"><button type="button" id="dockBtn"><span>🛒 <span data-i="cont">كمّل الطلب</span> (<span id="dn">0</span>)</span><b id="dt"></b></button></div>
+<a class="wafab" id="wafab" href="https://wa.me/96181951421" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.7C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
 <div class="dim" id="dim"></div>
 
 <aside class="sheet psheet" id="psheet" aria-hidden="true">
@@ -690,7 +701,8 @@ function render(){
   const s=sum();
   $('#cnt').textContent=s.n;$('#dn').textContent=s.n;
   $('#dt').textContent=s.t?fmt(s.t)+' '+T('lbp'):(s.n?T('ask'):'');
-  $('#dock').classList.toggle('on',s.n>0&&!document.querySelector('.sheet.on'));
+  $('#dock').classList.toggle('on',s.n>0&&!document.querySelector('.sheet.on'));document.body.classList.toggle('docked',s.n>0);
+  $('#wafab').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(L==='ar'?'مرحبا ماركت الريان، عندي سؤال':'Hello Al Rayyan Market, I have a question')}`;
   $('#lines').innerHTML=cart.length?cart.map((l,i)=>{const x=byId[l.id],v=linePrice(l),op=lineOpts(l);return `<div class="ln"><span>${nmOf(x)}${op?`<span class="op">${esc(op)}</span>`:''}<small>${v?fmt(v)+' '+T('lbp'):T('ask')}</small></span><div class="qty"><button type="button" data-d="1" data-n="${i}" aria-label="+">+</button><b>${l.q}</b><button type="button" data-d="-1" data-n="${i}" aria-label="-">−</button></div></div>`}).join(''):`<p class="empty">${T('empty')}</p>`+againHTML();
   $('#zoneG').hidden=how===1;$('#adl').hidden=how===1;
   $('#zones').innerHTML=ZONES.map((z,i)=>`<button type="button" data-z="${i}" aria-pressed="${i===zone}">${L==='ar'?z[0]:z[1]}<small>${fmt(z[2])} ${T('lbp')} · ${z[3]} ${T('mins')}</small></button>`).join('');
