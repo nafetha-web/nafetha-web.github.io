@@ -53,6 +53,11 @@ canvas{display:block;touch-action:none}
 .bub{position:fixed;left:0;top:0;z-index:5;background:#fff;color:#2b2118;border-radius:12px;padding:3px 10px;font:800 13px Cairo;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.25);pointer-events:none}.bub:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 .ptag{position:fixed;left:0;top:0;z-index:5;border:3px solid #fff;border-radius:14px;padding:2px 10px;font:900 14px 'Baloo 2',Cairo;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.35);white-space:nowrap;animation:pulse 1s ease-in-out infinite}.ptag.vip{background:linear-gradient(#ffd34d,#e09a10);color:#4a2c00}.ptag.thief{background:linear-gradient(#ff5a5a,#c02020)}.ptag.gift{background:linear-gradient(#7ee07e,#2f9a4f)}
 @keyframes pulse{50%{filter:brightness(1.25);scale:1.08}}
+.crow{margin-top:10px}.ch{font-weight:900;font-size:15px;margin-bottom:4px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.card{position:relative;border-radius:12px;padding:4px 3px 6px;text-align:center;background:#fff;border:3px solid var(--rc);box-shadow:0 3px 0 rgba(0,0,0,.12)}.card .cimg{height:62px;border-radius:8px;background:radial-gradient(circle at 50% 70%,var(--rc2),transparent 70%) ,#f4ecdc;background-size:cover;background-position:center}.card b{display:block;font-size:11px;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card small{display:block;font-size:10px;color:var(--rc);font-weight:900}.card em{display:block;font-style:normal;font-size:10px;font-weight:800;color:#6a5640}.card.none{filter:grayscale(1) brightness(.75);opacity:.6}.card i.on{position:absolute;top:-6px;right:-6px;background:#2f9a4f;color:#fff;border-radius:50%;width:20px;height:20px;font-style:normal;font-size:12px;display:grid;place-items:center;border:2px solid #fff}
+.r-c{--rc:#8a9aa8;--rc2:#dfe6ec}.r-r{--rc:#3b8ef0;--rc2:#cfe3ff}.r-e{--rc:#a24ff0;--rc2:#ecd8ff}.r-l{--rc:#f0a020;--rc2:#ffe6a8}
+.flip{width:150px;height:170px;margin:0 auto 8px;border-radius:18px;border:5px solid var(--rc);background:radial-gradient(circle at 50% 60%,var(--rc2),#fff8ea 75%);box-shadow:0 0 30px var(--rc);animation:flip .7s cubic-bezier(.2,1.3,.4,1)}.flip .cimg.big{width:100%;height:100%;background-size:cover;background-position:center}
+@keyframes flip{from{transform:rotateY(180deg) scale(.4);opacity:0}}
 #toast{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.8);background:rgba(32,26,46,.92);color:#fff;padding:10px 18px;border-radius:14px;font:800 15px Cairo;z-index:30;opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:86vw}#toast.on{opacity:1;transform:translate(-50%,-50%)}
 #hint{position:fixed;z-index:7;pointer-events:none;font-size:40px;display:none;animation:tap 1s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 @keyframes tap{50%{transform:translate(6px,10px) scale(.9)}}
@@ -65,8 +70,8 @@ canvas{display:block;touch-action:none}
 <body>
 <div id="load"><div style="text-align:center"><b>Harati</b><small>حارتي</small><i><u id="lb"></u></i></div></div>
 <div class="top"><div class="av"><em id="hl">Lv 1</em></div><div><div style="display:flex;gap:6px"><span class="pill"><img src="art/ic_coin.webp" alt=""><span id="cash">0</span></span><span class="pill" style="min-width:70px"><img src="art/ic_star.webp" alt=""><span id="stars">0</span></span><span class="pill" style="min-width:0;padding:2px 10px;font-size:14px" id="clk">☀️ 12:00</span></div><div class="xp"><u id="xpb"></u></div></div></div>
-<div class="side"><button id="bGift"><img src="art/ic_gift.webp" alt=""><span data-t="gift"></span><i class="dot" id="dGift"></i></button><button id="bGoals"><img src="art/ic_scroll.webp" alt=""><span data-t="goals"></span><i class="dot" id="dGoals"></i></button></div>
-<div class="nav"><button id="nShops"><img src="art/ic_sign.webp" alt=""><span data-t="shops"></span></button><button id="nMgr"><img src="art/f_karim.webp" style="border-radius:50%" alt=""><span data-t="managers"></span><i class="dot" id="dMgr" style="right:18px"></i></button><button class="main" id="nHome"><img src="art/ic_star.webp" alt=""><span data-t="hood"></span></button><button id="nBoost"><img src="art/ic_trophy.webp" alt=""><span data-t="boost"></span></button><button id="nSet"><img src="art/ic_tools.webp" alt=""><span data-t="settings"></span></button></div>
+<div class="side"><button id="bGift"><img src="art/ic_gift.webp" alt=""><span data-t="gift"></span><i class="dot" id="dGift"></i></button><button id="bGoals"><img src="art/ic_scroll.webp" alt=""><span data-t="goals"></span><i class="dot" id="dGoals"></i></button><button id="nBoost"><img src="art/ic_trophy.webp" alt=""><span data-t="boost"></span></button></div>
+<div class="nav"><button id="nShops"><img src="art/ic_sign.webp" alt=""><span data-t="shops"></span></button><button id="nMgr"><img src="art/ic_money.webp" alt=""><span data-t="managers"></span><i class="dot" id="dMgr" style="right:18px"></i></button><button class="main" id="nHome"><img src="art/ic_star.webp" alt=""><span data-t="hood"></span></button><button id="nStaff"><img src="art/f_karim.webp" style="border-radius:50%" alt=""><span data-t="staff"></span><i class="dot" id="dStaff" style="right:18px"></i></button><button id="nSet"><img src="art/ic_tools.webp" alt=""><span data-t="settings"></span></button></div>
 <div class="sheet" id="sheet"></div><div id="toast"></div><div id="hint">👆</div><div id="cele"><div id="celeb"></div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -77,10 +82,10 @@ const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[
 const QS=new URLSearchParams(location.search);
 /* ================= TEXT ================= */
 const TX={
-en:{gift:'Gift',goals:'Goals',shops:'Shops',managers:'Managers',hood:'Hood',boost:'Boost',settings:'Settings',lv:'Lv',perCust:'Each customer pays',speed:'Serving time',cap:'Cash box holds',upgrade:'Upgrade',max:'Max level reached. More coming soon!',next:'Next:',close:'Close',mgr:'Manager',mgrDesc:'Collects the cash for you and keeps earning while you are away (up to 4h).',hired:'Hired ✓',needStars:'Needs ⭐',build:'Build',buildDesc:'Restore this shop to open it in your hood.',building:'Under construction',speedAd:'Speed up 30 min',watch:'AD',openNow:'Open it!',opened:'is open!',collect:'Tap the cash bag to collect!',full:'Cash box is full!',welcome:'Welcome back!',earned:'Your managers earned',take:'Collect',double:'Collect x2',giftT:'Free gift',giftReady:'Your gift is ready',giftWait:'Next gift in',claim:'Claim',lang:'Language',sound:'Sound',on:'On',off:'Off',reset:'Reset progress',resetQ:'Delete all progress?',boostT:'Rush hour',boostD:'Double income and more customers in all shops for 5 minutes.',boostOn:'Rush hour active',go:'Go',goalsT:'Goals',claimR:'Claim',levelUp:'Level up!',hoodLv:'Hood level',incomeM:'/min',income:'Income',star:'+1 ⭐',oneBuild:'One construction at a time'},
-ar:{gift:'هدية',goals:'المهام',shops:'المحلات',managers:'المدراء',hood:'الحارة',boost:'تسريع',settings:'الإعدادات',lv:'مستوى',perCust:'كل زبون بيدفع',speed:'وقت الخدمة',cap:'الصندوق بيساع',upgrade:'طوّر',max:'وصلت لآخر مستوى. في محتوى جديد قريباً!',next:'الجاي:',close:'سكّر',mgr:'المدير',mgrDesc:'بيجمعلك المصاري وبيضل المحل يربح وإنت مش موجود (لحد ٤ ساعات).',hired:'موظّف ✓',needStars:'بدّك ⭐',build:'عمّر',buildDesc:'رمّم هالمحل ليفتح بحارتك.',building:'عم يتعمّر',speedAd:'سرّع ٣٠ دقيقة',watch:'إعلان',openNow:'افتحه!',opened:'فتح!',collect:'اكبس على كيس المصاري لتجمعهن!',full:'الصندوق مليان!',welcome:'أهلا فيك!',earned:'المدراء ربحولك',take:'اجمع',double:'اجمع ×٢',giftT:'هدية مجانية',giftReady:'هديتك جاهزة',giftWait:'الهدية الجاية بعد',claim:'خود',lang:'اللغة',sound:'الصوت',on:'شغّال',off:'مطفي',reset:'امسح التقدّم',resetQ:'أكيد بدك تمسح كل شي؟',boostT:'ساعة الذروة',boostD:'دخل مضاعف وزباين أكتر بكل المحلات لمدة ٥ دقايق.',boostOn:'ساعة الذروة شغّالة',go:'روح',goalsT:'المهام',claimR:'خود',levelUp:'طلعت مستوى!',hoodLv:'مستوى الحارة',incomeM:'/دقيقة',income:'الدخل',star:'+١ ⭐',oneBuild:'ورشة وحدة بالمرة'}};
+en:{gift:'Gift',goals:'Goals',shops:'Shops',managers:'Managers',hood:'Hood',boost:'Boost',settings:'Settings',lv:'Lv',perCust:'Each customer pays',speed:'Serving time',cap:'Cash box holds',upgrade:'Upgrade',max:'Max level reached. More coming soon!',next:'Next:',close:'Close',mgr:'Manager',mgrDesc:'Collects the cash for you and keeps earning while you are away (up to 4h).',hired:'Hired ✓',needStars:'Needs ⭐',build:'Build',buildDesc:'Restore this shop to open it in your hood.',building:'Under construction',speedAd:'Speed up 30 min',watch:'AD',openNow:'Open it!',opened:'is open!',collect:'Tap the cash bag to collect!',full:'Cash box is full!',welcome:'Welcome back!',earned:'Your managers earned',take:'Collect',double:'Collect x2',giftT:'Free gift',giftReady:'Your gift is ready',giftWait:'Next gift in',claim:'Claim',lang:'Language',sound:'Sound',on:'On',off:'Off',reset:'Reset progress',resetQ:'Delete all progress?',boostT:'Rush hour',boostD:'Double income and more customers in all shops for 5 minutes.',boostOn:'Rush hour active',go:'Go',goalsT:'Goals',claimR:'Claim',levelUp:'Level up!',hoodLv:'Hood level',incomeM:'/min',income:'Income',star:'+1 ⭐',oneBuild:'One construction at a time',staff:'Staff',staffDesc:'Collect star staff! Each one boosts their shop. Duplicates level them up.',freeBox:'Free box',box:'Box',goldBox:'Gold box (Rare+)',assign:'Assign',assigned:'Working here'},
+ar:{gift:'هدية',goals:'المهام',shops:'المحلات',managers:'المدراء',hood:'الحارة',boost:'تسريع',settings:'الإعدادات',lv:'مستوى',perCust:'كل زبون بيدفع',speed:'وقت الخدمة',cap:'الصندوق بيساع',upgrade:'طوّر',max:'وصلت لآخر مستوى. في محتوى جديد قريباً!',next:'الجاي:',close:'سكّر',mgr:'المدير',mgrDesc:'بيجمعلك المصاري وبيضل المحل يربح وإنت مش موجود (لحد ٤ ساعات).',hired:'موظّف ✓',needStars:'بدّك ⭐',build:'عمّر',buildDesc:'رمّم هالمحل ليفتح بحارتك.',building:'عم يتعمّر',speedAd:'سرّع ٣٠ دقيقة',watch:'إعلان',openNow:'افتحه!',opened:'فتح!',collect:'اكبس على كيس المصاري لتجمعهن!',full:'الصندوق مليان!',welcome:'أهلا فيك!',earned:'المدراء ربحولك',take:'اجمع',double:'اجمع ×٢',giftT:'هدية مجانية',giftReady:'هديتك جاهزة',giftWait:'الهدية الجاية بعد',claim:'خود',lang:'اللغة',sound:'الصوت',on:'شغّال',off:'مطفي',reset:'امسح التقدّم',resetQ:'أكيد بدك تمسح كل شي؟',boostT:'ساعة الذروة',boostD:'دخل مضاعف وزباين أكتر بكل المحلات لمدة ٥ دقايق.',boostOn:'ساعة الذروة شغّالة',go:'روح',goalsT:'المهام',claimR:'خود',levelUp:'طلعت مستوى!',hoodLv:'مستوى الحارة',incomeM:'/دقيقة',income:'الدخل',star:'+١ ⭐',oneBuild:'ورشة وحدة بالمرة',staff:'الموظفين',staffDesc:'جمّع موظفين نجوم! كل واحد بيقوّي محلّه، والنسخ المكرّرة بتطلّع مستواه.',freeBox:'صندوق ببلاش',box:'صندوق',goldBox:'صندوق ذهبي (نادر وفوق)',assign:'شغّله',assigned:'عم يشتغل هون'}};
 /* ================= STATE ================= */
-const DEF={cash:60,stars:0,lang:'en',snd:1,shops:{bakery:{lv:1,box:0,mgr:0,st:'open'},coffee:{lv:0,box:0,mgr:0,st:'lock'},market:{lv:0,box:0,mgr:0,st:'lock'},barber:{lv:0,box:0,mgr:0,st:'lock'}},gift:0,boost:0,last:Date.now(),goals:{i:0},tut:0,earned:0,served:0};
+const DEF={cash:60,stars:0,lang:'en',snd:1,shops:{bakery:{lv:1,box:0,mgr:0,st:'open'},coffee:{lv:0,box:0,mgr:0,st:'lock'},market:{lv:0,box:0,mgr:0,st:'lock'},barber:{lv:0,box:0,mgr:0,st:'lock'}},gift:0,boost:0,cards:{},slot:{},boxT:0,adBox:0,adDay:'',last:Date.now(),goals:{i:0},tut:0,earned:0,served:0};
 let S;try{S=JSON.parse(localStorage.getItem('h3d2'))}catch(e){}S=Object.assign(structuredClone(DEF),S||{});for(const k in DEF.shops)S.shops[k]=Object.assign(structuredClone(DEF.shops[k]),S.shops[k]||{});
 if(QS.get('lang'))S.lang=QS.get('lang');if(QS.get('cash'))S.cash=+QS.get('cash');
 const save=()=>{S.last=Date.now();try{localStorage.setItem('h3d2',JSON.stringify(S))}catch(e){}};
@@ -95,9 +100,10 @@ const SH={
  market:{i:2,name:'Mini Market',icon:'🛒',pay:13,svc:2.8,cap:320,cost:450,build:{stars:9,cash:1800,sec:900},floor:['#eef1f3','#dfe6ea'],wall:'#f4f4ee',trim:'#2f62c9',sign:'#c8402e'},
  barber:{i:3,name:'Barber Shop',icon:'💈',pay:26,svc:7,cap:700,cost:1500,build:{stars:16,cash:7000,sec:2700},floor:['#f2f2f2','#2a2a2a'],wall:'#e6eef2',trim:'#1f3a5c',sign:'#1f3a5c'}};
 const ORDER=['bakery','coffee','market','barber'],MAXLV=10;
-const lvPay=(k,lv=S.shops[k].lv)=>Math.max(SH[k].pay+lv-1,Math.round(SH[k].pay*Math.pow(1.22,lv-1)));
+const basePay=(k,lv)=>Math.max(SH[k].pay+lv-1,Math.round(SH[k].pay*Math.pow(1.22,lv-1)));
+const lvPay=(k,lv=S.shops[k].lv)=>Math.round(basePay(k,lv)*(1+cardBoost(k).pb));
 const M=v=>`<span dir="ltr">$${fmt(v)}</span>`;
-const lvSvc=(k,lv=S.shops[k].lv)=>SH[k].svc*Math.pow(.93,lv-1);
+const lvSvc=(k,lv=S.shops[k].lv)=>SH[k].svc*Math.pow(.93,lv-1)*(1-cardBoost(k).sp);
 const lvCap=(k)=>Math.round(SH[k].cap*Math.pow(1.35,S.shops[k].lv-1));
 const upCost=(k)=>Math.round(SH[k].cost*Math.pow(1.62,S.shops[k].lv-1));
 const mgrCost=(k)=>Math.round(SH[k].cost*6);
@@ -180,7 +186,7 @@ async function buildShop(k,g,anim){const d=SH[k],P=[];
   box(g,.06,.5,.06,-1.2,1.45,-2.58,mat('#333'));box(g,.06,.5,.06,1.2,1.45,-2.58,mat('#333'));
   plant(g,-2.7,2.2);
   await LAYOUT[k].base(g,P);await Promise.all(P);
-  await applyAdds(k,anim);exterior(k,false)}
+  await applyAdds(k,anim);exterior(k,false);if(S.slot[k])placeStar(k)}
 function plant(g,x,z,s=1){const p=new THREE.Group();cyl(p,.14,.1,.25,0,.125,0,mat('#c0603a'),10);const m=pick(leafM);for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.IcosahedronGeometry(.13,0),m);l.position.set(rnd(-.08,.08),.32+i*.05,rnd(-.08,.08));l.castShadow=true;p.add(l)}p.position.set(x,.1,z);p.scale.setScalar(s);g.add(p);return p}
 /* --- furniture helpers (local coords) --- */
 const popT=a=>o=>{if(a)popO(o);return o};
@@ -356,7 +362,7 @@ function collect(k){ac();const s=S.shops[k],v=Math.floor(s.box);if(v<1)return;s.
 /* ================= HUD ================= */
 let hudQ=0;const hudSoon=()=>{if(!hudQ){hudQ=1;setTimeout(()=>{hudQ=0;hud()},250)}};
 function hud(){$('#cash').textContent=fmt(S.cash);$('#stars').textContent=S.stars;const lv=hoodLv();$('#hl').textContent='Lv '+lv.lv;$('#xpb').style.width=(lv.p*100)+'%';
-  $('#dGift').classList.toggle('on',Date.now()>=S.gift);$('#dMgr').classList.toggle('on',ORDER.some(k=>S.shops[k].st==='open'&&!S.shops[k].mgr&&S.cash>=mgrCost(k)));const g=GOALS[S.goals.i];$('#dGoals').classList.toggle('on',!!(g&&g.chk()))}
+  $('#dGift').classList.toggle('on',Date.now()>=S.gift);$('#dMgr').classList.toggle('on',ORDER.some(k=>S.shops[k].st==='open'&&!S.shops[k].mgr&&S.cash>=mgrCost(k)));$('#dStaff').classList.toggle('on',boxReady());const g=GOALS[S.goals.i];$('#dGoals').classList.toggle('on',!!(g&&g.chk()))}
 function hoodLv(){const th=[0,3,6,9,13,16,20,25,30,36,1e9];let l=0;while(S.stars>=th[l+1])l++;return{lv:l+1,p:Math.min(1,(S.stars-th[l])/(th[l+1]-th[l]))}}
 let tt;function toast(x){const e=$('#toast');e.textContent=x;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 function i18n(){for(const k in PIN){PIN[k].tag._h=null;PIN[k].tmT._t=null}document.documentElement.lang=S.lang;document.body.classList.toggle('ar',S.lang==='ar');document.body.dir=S.lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));hud()}
@@ -395,6 +401,7 @@ function fakeAd(cb){sheet(`<div style="text-align:center;padding:30px 0"><div st
 function focus(k){tgtGoal.copy(W(k,.5,.9))}
 $('#nHome').onclick=()=>{closeSheet();focus(ORDER.find(k=>S.shops[k].st==='build')||[...ORDER].reverse().find(k=>S.shops[k].st==='open'))};
 $('#nShops').onclick=()=>{sheet(`<h2>🏘️ ${t('shops')}</h2><div class="list">${ORDER.map(k=>{const s=S.shops[k],d=SH[k];const sub=s.st==='open'?`${t('lv')} ${s.lv} • <span dir="ltr">~$${fmt(shopRate(k)*60)}</span>${t('incomeM')}`:s.st==='build'?t('building'):`${t('needStars')} ${d.build.stars}`;return`<div class="li"><div class="ic">${d.icon}</div><div class="tx">${d.name}<small>${sub}</small></div><button class="btn g" data-go="${k}">${t('go')}</button></div>`}).join('')}</div><button class="btn alt" data-x>${t('close')}</button>`).querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeSheet();focus(b.dataset.go)})};
+$('#nStaff').onclick=()=>staffPanel();
 $('#nMgr').onclick=()=>{sheet(`<h2>🧑‍💼 ${t('managers')}</h2><p>${t('mgrDesc')}</p><div class="list">${ORDER.filter(k=>S.shops[k].st==='open').map(k=>{const s=S.shops[k],d=SH[k];return`<div class="li"><div class="ic">${d.icon}</div><div class="tx">${d.name}</div>${s.mgr?`<b style="color:#2f8a4f">${t('hired')}</b>`:`<button class="btn" data-h="${k}" ${S.cash<mgrCost(k)?'disabled':''}>${M(mgrCost(k))}</button>`}</div>`}).join('')}</div><button class="btn alt" data-x>${t('close')}</button>`).querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hire(b.dataset.h))};
 $('#nBoost').onclick=()=>{const on=boosting();sheet(`<h2>🚀 ${t('boostT')}</h2><p>${t('boostD')}</p>${on?`<div class="next">${t('boostOn')} • ${tfmt((S.boost-Date.now())/1000)}</div>`:`<button class="btn ad" id="bo">▶ ${t('boostT')} <span class="tv">${t('watch')}</span></button>`}<button class="btn alt" data-x>${t('close')}</button>`);const b=$('#bo');if(b)b.onclick=()=>fakeAd(()=>{S.boost=Date.now()+300e3;save();toast('🚀 '+t('boostOn'))})};
 function settings(){sheet(`<h2>⚙️ ${t('settings')}</h2><div class="row"><span>${t('lang')}</span><span style="display:flex;gap:6px"><button class="btn ${S.lang==='en'?'g':'alt'}" style="width:auto;margin:0;padding:6px 14px" data-l="en">English</button><button class="btn ${S.lang==='ar'?'g':'alt'}" style="width:auto;margin:0;padding:6px 14px;font-family:Cairo" data-l="ar">عربي</button></span></div>
@@ -426,6 +433,58 @@ const up=e=>{const was=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(!was||p
 R.domElement.addEventListener('pointerup',up);R.domElement.addEventListener('pointercancel',e=>ptrs.delete(e.pointerId));
 addEventListener('wheel',e=>{ZOOM=clamp(ZOOM*(e.deltaY>0?1.1:.9),4.5,14);camFit()},{passive:true});
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);camFit()});
+/* ================= STAFF CARDS ================= */
+const RAR={c:{n:{en:'Common',ar:'عادي'},col:'#8a9aa8',w:60},r:{n:{en:'Rare',ar:'نادر'},col:'#3b8ef0',w:28},e:{n:{en:'Epic',ar:'ملحمي'},col:'#a24ff0',w:10},l:{n:{en:'Legendary',ar:'أسطوري'},col:'#f0a020',w:2}};
+const CARDS=[
+ {id:'b1',shop:'bakery',r:'c',m:'Casual_Male',n:'Sam',sp:.10,pb:0},{id:'b2',shop:'bakery',r:'r',m:'Casual_Female',n:'Lara',sp:0,pb:.20},{id:'b3',shop:'bakery',r:'e',m:'Chef_Male',n:'Chef Tony',sp:.30,pb:0},{id:'b4',shop:'bakery',r:'l',m:'OldClassy_Female',n:'Grandma Nour',sp:.20,pb:.50},
+ {id:'c1',shop:'coffee',r:'c',m:'Casual2_Male',n:'Rami',sp:.10,pb:0},{id:'c2',shop:'coffee',r:'r',m:'Casual2_Female',n:'Maya',sp:0,pb:.20},{id:'c3',shop:'coffee',r:'e',m:'Casual3_Male',n:'Barista Zein',sp:.30,pb:0},{id:'c4',shop:'coffee',r:'l',m:'OldClassy_Male',n:'Mr. Elias',sp:.20,pb:.50},
+ {id:'m1',shop:'market',r:'c',m:'Worker_Male',n:'Joe',sp:.10,pb:0},{id:'m2',shop:'market',r:'r',m:'Casual3_Female',n:'Rita',sp:0,pb:.20},{id:'m3',shop:'market',r:'e',m:'Suit_Male',n:'Karim',sp:.30,pb:0},{id:'m4',shop:'market',r:'l',m:'Suit_Female',n:'Madame Hoda',sp:.20,pb:.50},
+ {id:'h1',shop:'barber',r:'c',m:'Casual_Bald',n:'Ali',sp:.10,pb:0},{id:'h2',shop:'barber',r:'r',m:'Casual3_Male',n:'Fadi',sp:0,pb:.20},{id:'h3',shop:'barber',r:'e',m:'Worker_Male',n:'Tony Cuts',sp:.30,pb:0},{id:'h4',shop:'barber',r:'l',m:'OldClassy_Male',n:'Master Sami',sp:.20,pb:.50}];
+const CB=id=>CARDS.find(c=>c.id===id);
+const LVN=[0,1,2,4,8,16];// copies needed for Lv1..Lv5
+const cardLv=id=>{const n=(S.cards[id]||0);let l=0;for(let i=0;i<LVN.length;i++)if(n>=LVN[i]&&LVN[i]>0)l=i;return Math.max(n>0?1:0,l)};
+const cardMul=id=>1+.25*(cardLv(id)-1);
+function cardBoost(k){const id=S.slot[k];if(!id||!S.cards[id])return{sp:0,pb:0};const c=CB(id),m=cardMul(id);return{sp:Math.min(.7,c.sp*m),pb:c.pb*m}}
+const pct=v=>Math.round(v*100)+'%';
+const boostTxt=(c,m=1)=>[c.sp?`⚡ +${pct(c.sp*m)} ${S.lang==='ar'?'سرعة':'speed'}`:'',c.pb?`💰 +${pct(c.pb*m)} ${S.lang==='ar'?'دخل':'income'}`:''].filter(Boolean).join(' • ');
+/* portraits rendered once with the main renderer */
+const PORT={};let portRT=null,portScene=null,portCam=null;
+async function portrait(model){if(PORT[model])return PORT[model];const g=await load('q/'+model+'.json');if(!g)return'';
+  if(!portRT){portRT=new THREE.WebGLRenderTarget(160,160);portRT.texture.colorSpace=THREE.SRGBColorSpace;portScene=new THREE.Scene();portScene.add(new THREE.HemisphereLight('#fff','#887766',2.2));const d=new THREE.DirectionalLight('#fff',1.6);d.position.set(1,2,3);portScene.add(d);portCam=new THREE.PerspectiveCamera(26,1,.01,20);portCam.position.set(0,.58,1.15);portCam.lookAt(0,.5,0)}
+  const o=SU.clone(g.scene);o.scale.setScalar(CHH/320);o.rotation.y=.35;portScene.add(o);const mx=new THREE.AnimationMixer(o);const c=CLIPS.find(c=>c.name==='Idle');if(c){mx.clipAction(c).play();mx.update(.5)}o.traverse(m=>{if(m.isMesh)m.frustumCulled=false});
+  const bg=portScene.background;portScene.background=null;R.setRenderTarget(portRT);R.setClearColor(0x000000,0);R.clear();R.render(portScene,portCam);const px=new Uint8Array(160*160*4);R.readRenderTargetPixels(portRT,0,0,160,160,px);R.setRenderTarget(null);portScene.remove(o);
+  const cv=document.createElement('canvas');cv.width=cv.height=160;const x=cv.getContext('2d');const id=x.createImageData(160,160);for(let y=0;y<160;y++)id.data.set(px.subarray((159-y)*640,(160-y)*640),y*640);x.putImageData(id,0,0);PORT[model]=cv.toDataURL();return PORT[model]}
+function cardHTML(c,opts={}){const own=S.cards[c.id]||0,lv=cardLv(c.id),R2=RAR[c.r];const next=LVN[lv+1];
+  return`<div class="card r-${c.r}${own?'':' none'}" data-card="${c.id}"><div class="cimg" style="background-image:url(${PORT[c.m]||''})"></div><b>${c.n}</b><small>${R2.n[S.lang]}</small>${own?`<em>Lv ${lv}${next?` <span dir="ltr">(${own}/${next})</span>`:' MAX'}</em>`:'<em>?</em>'}${S.slot[c.shop]===c.id?'<i class="on">✓</i>':''}</div>`}
+const boxReady=()=>Date.now()>=S.boxT;
+async function staffPanel(){await Promise.all(CARDS.map(c=>portrait(c.m)));const cost=goldCost();
+  sheet(`<h2>🃏 ${t('staff')}</h2><p>${t('staffDesc')}</p>
+   <div style="display:flex;gap:8px"><button class="btn g" id="bx1" ${boxReady()?'':'disabled'}>🎁 ${boxReady()?t('freeBox'):tfmt((S.boxT-Date.now())/1000)}</button><button class="btn ad" id="bx2" ${S.adBox>=3&&S.adDay===today()?'disabled':''}>▶ ${t('box')} <span class="tv">${t('watch')}</span></button></div>
+   <button class="btn" id="bx3" ${S.cash<cost?'disabled':''}>👑 ${t('goldBox')} • ${M(cost)}</button>
+   ${ORDER.map(k=>`<div class="crow"><div class="ch">${SH[k].icon} ${SH[k].name}${S.shops[k].st!=='open'?' 🔒':''}</div><div class="cards">${CARDS.filter(c=>c.shop===k).map(c=>cardHTML(c)).join('')}</div></div>`).join('')}
+   <button class="btn alt" data-x>${t('close')}</button>`);
+  $('#bx1').onclick=()=>{if(!boxReady())return;S.boxT=Date.now()+4*3600e3;openBox(1)};$('#bx2').onclick=()=>fakeAd(()=>{if(S.adDay!==today()){S.adDay=today();S.adBox=0}S.adBox++;openBox(1)});$('#bx3').onclick=()=>{if(S.cash<cost)return;S.cash-=cost;openBox(2)};
+  document.querySelectorAll('[data-card]').forEach(e=>e.onclick=()=>cardInfo(e.dataset.card))}
+const today=()=>new Date().toDateString();
+const goldCost=()=>Math.max(300,Math.round(ORDER.reduce((a,k)=>a+shopRate(k),0)*240/50)*50);
+function roll(kind){const pool=CARDS.filter(c=>S.shops[c.shop].st!=='lock'||c.shop==='bakery');const w={c:RAR.c.w,r:RAR.r.w,e:RAR.e.w,l:RAR.l.w};if(kind===2){w.c=0;w.r=70;w.e=24;w.l=6}
+  let tot=0;const items=pool.map(c=>{tot+=w[c.r];return[c,w[c.r]]});let x=Math.random()*tot;for(const [c,v] of items){x-=v;if(x<=0)return c}return items[0][0]}
+async function openBox(kind){const c=roll(kind);const before=cardLv(c.id),isNew=!S.cards[c.id];S.cards[c.id]=(S.cards[c.id]||0)+1;const after=cardLv(c.id);
+  if(!S.slot[c.shop]||(isNew&&RAR_ORDER.indexOf(c.r)>RAR_ORDER.indexOf(CB(S.slot[c.shop]).r)))assign(c.id,true);save();hud();await portrait(c.m);
+  closeSheet();const R2=RAR[c.r];$('#celeb').innerHTML=`<div class="flip r-${c.r}"><div class="cimg big" style="background-image:url(${PORT[c.m]})"></div></div><h3 style="color:${R2.col}">${c.n}</h3><p>${R2.n[S.lang]} • ${SH[c.shop].name}</p><p style="color:#2f8a4f">${boostTxt(c,cardMul(c.id))}</p><p>${isNew?'✨ NEW!':after>before?'⬆️ Lv '+after+'!':'+1'}</p>${S.slot[c.shop]===c.id?`<p>✓ ${t('assigned')}</p>`:`<button class="btn" id="asg">${t('assign')}</button>`}<button class="btn g" id="cok">OK</button>`;
+  $('#cele').classList.add('on');[523,659,784,1047,1319].slice(0,{c:2,r:3,e:4,l:5}[c.r]).forEach((f,i)=>setTimeout(()=>tone(f,.25,'triangle',.06),i*120));if(c.r==='l'||c.r==='e')confetti(W(c.shop,0,0));
+  const a=$('#asg');if(a)a.onclick=()=>{assign(c.id);a.outerHTML=`<p>✓ ${t('assigned')}</p>`};$('#cok').onclick=()=>{$('#cele').classList.remove('on');staffPanel()}}
+const RAR_ORDER=['c','r','e','l'];
+function cardInfo(id){const c=CB(id),own=S.cards[id]||0;if(!own){toast(S.lang==='ar'?'لسّا ما عندك هالموظف، افتح صناديق!':'You don’t have this one yet. Open boxes!');return}
+  const R2=RAR[c.r];sheet(`<div style="text-align:center"><div class="flip r-${c.r}" style="margin:0 auto"><div class="cimg big" style="background-image:url(${PORT[c.m]})"></div></div><h2 style="justify-content:center;color:${R2.col}">${c.n}</h2><p>${R2.n[S.lang]} • ${SH[c.shop].name} • Lv ${cardLv(id)}</p><div class="next">${boostTxt(c,cardMul(id))}</div></div>
+   ${S.slot[c.shop]===id?`<div class="row"><span>✓ ${t('assigned')}</span><span></span></div>`:`<button class="btn g" id="asg" ${S.shops[c.shop].st!=='open'?'disabled':''}>${t('assign')} • ${SH[c.shop].name}</button>`}<button class="btn alt" id="bk">${t('close')}</button>`);
+  const a=$('#asg');if(a)a.onclick=()=>{assign(id);staffPanel()};$('#bk').onclick=()=>staffPanel()}
+async function assign(id,quiet){const c=CB(id);S.slot[c.shop]=id;save();if(!quiet)toast('🃏 '+c.n+' → '+SH[c.shop].name);await placeStar(c.shop)}
+const STARP={bakery:[1.45,-1.55,0,'work'],coffee:[.55,-1.55,0,'work'],market:[1.05,-.2,0,'idle'],barber:[2.0,-.25,-Math.PI/2,'idle']};
+const ringG=new THREE.RingGeometry(.16,.24,24).rotateX(-Math.PI/2);
+async function placeStar(k){const sh=SHOP[k];if(!sh||S.shops[k].st!=='open')return;if(sh.star){kill(sh.star);sh.staff=sh.staff.filter(p=>p!==sh.star);sh.star=null}const id=S.slot[k];if(!id)return;const c=CB(id),sp=STARP[k];
+  const p=await person(k,c.m,sp[0],sp[1],sp[2],sp[3]);sh.star=p;const sc=1/p.o.scale.x;const ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:RAR[c.r].col,transparent:true,opacity:.85,depthWrite:false}));ring.scale.setScalar(sc);ring.position.y=.03*sc;p.o.add(ring);p.ring=ring;popO(p.o);p.o.scale.setScalar(CHH/320)}
+
 /* ================= DAY / NIGHT ================= */
 const CYCLE=480;const hemi=scene.children.find(o=>o.isHemisphereLight);
 function radTex(inner='rgba(255,255,255,1)'){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,inner);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t2=new THREE.CanvasTexture(c);return t2}
@@ -526,7 +585,7 @@ function tick(){requestAnimationFrame(tick);const raw=Math.min(.05,clock.getDelt
   sun.position.set(target.x-12,24,target.z+10);sun.target.position.copy(target);
   R.render(scene,cam)}
 /* ================= START ================= */
-window.__g={thiefRun,truckRun,get thief(){return thief},get truck(){return truck},S,SHOP,people,W,openShop,upgrade,finishBuild,collect,hire,t,R,scene};
+window.__g={openBox,staffPanel,assign,thiefRun,truckRun,get thief(){return thief},get truck(){return truck},S,SHOP,people,W,openShop,upgrade,finishBuild,collect,hire,t,R,scene};
 (async()=>{i18n();mkPins();target.copy(W(QS.get('f')||'bakery',.5,.9));tgtGoal.copy(target);camFit();camPos();
   await Promise.all([buildWorld(),prewarm()]);await carLoop();for(let i=0;i<8;i++)walker(true);
   for(const k of ORDER){const s=S.shops[k];if(s.mgr&&s.st==='open'){const mp=MGRP[k];await person(k,'Suit_Male',mp[0],mp[1],mp[2])}}
