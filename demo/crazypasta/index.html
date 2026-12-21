@@ -387,7 +387,70 @@ html[data-t="3"] .card { background: #FFF8DB; border-width: 1.5px; box-shadow: 3
 html[data-t="3"] .again { box-shadow: 3px 3px 0 var(--red) }
 html[data-t="3"] .dsheet .dimg { border-width: 1.5px }
 html[data-t="3"] .field input, html[data-t="3"] .field select, html[data-t="3"] .field textarea { border-width: 1.5px }
+/* ===== v3: cinematic hero, one stage for every dish ===== */
+.hero{padding:0;overflow:hidden;position:relative;background:radial-gradient(90% 60% at 50% 26%,#4a2f0a 0%,#241708 42%,#12100E 78%)!important}
+.hero>.wrap{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:0;padding-top:0;padding-bottom:34px;position:relative}
+.hero .plate{display:none!important}
+.hero h1{margin:6px 0 8px;font-size:clamp(33px,9.4vw,60px)!important;line-height:1.12!important;text-wrap:balance}
+.hero p{max-width:34ch;margin-inline:auto}
+.hero .cta,.hero .facts{justify-content:center}
+.hero .open-now{margin-inline:auto}
+.stage{position:relative;width:100%;max-width:620px;height:clamp(310px,82vw,470px);perspective:900px;touch-action:pan-y;cursor:pointer;background:none;border:0;padding:0;display:block;color:inherit;font:inherit}
+.stage:focus-visible{outline:3px solid var(--y);outline-offset:-6px;border-radius:24px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.halo{position:absolute;left:50%;top:50%;width:min(80vw,430px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(251,206,0,.42),rgba(251,150,0,.16) 55%,transparent)}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.hdish{position:absolute;left:50%;top:51%;width:min(68vw,370px);transform-style:preserve-3d;transform:translate3d(-50%,-50%,40px)}
+.hdish img{display:block;width:100%;height:min(62vw,330px);object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6));transition:transform .55s cubic-bezier(.6,0,.9,.4),opacity .4s}
+.hdish img.out{transform:translateX(-60%) rotate(-50deg) scale(.55);opacity:0}
+.hdish img.pre{transition:none;transform:translateX(60%) rotate(50deg) scale(.55);opacity:0}
+.hdish img.in{transition:transform .8s cubic-bezier(.15,1.2,.35,1),opacity .4s}
+.ing{position:absolute;left:50%;top:50%;will-change:transform}
+.ing img{display:block;width:100%;animation:drift var(--t,7s) ease-in-out var(--dl,0s) infinite alternate;filter:drop-shadow(0 12px 12px rgba(0,0,0,.5)) blur(var(--b,0px))}
+@keyframes drift{from{transform:translateY(-7px) rotate(calc(var(--r)*1deg - 7deg))}to{transform:translateY(9px) rotate(calc(var(--r)*1deg + 9deg))}}
+.htag{position:relative;z-index:2;margin-top:-14px;display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(251,206,0,.4);background:rgba(18,16,14,.82);color:#fff;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.htag b{color:var(--y)}
+.hero .pill{margin-top:16px}
+/* one stage for every dish */
+html[data-t="2"] .dish{overflow:visible}
+html[data-t="2"] .dish .ph.cut,.dsheet .dimg.cut,.rev .ph.cut{background:radial-gradient(70% 60% at 50% 42%,#7a5210 0%,#3c2809 48%,#1d150b 100%)!important;overflow:visible;position:relative;border:0}
+.ph.cut::after,.dimg.cut::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(251,206,0,.28);pointer-events:none}
+.ph.cut::before,.dimg.cut::before{content:"";position:absolute;left:16%;right:16%;bottom:9%;height:15%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent)}
+html[data-t="2"] .dish .ph.cut img{position:absolute;inset:auto;left:50%;top:50%;width:104%!important;height:92%!important;max-width:none;object-fit:contain;border-radius:0;transform:translate(-50%,-53%);transition:transform .3s cubic-bezier(.2,1.4,.4,1);background:none}
+html[data-t="2"] .dish .ph.cut.line img{width:80%!important;height:74%!important}
+.dish:active .ph.cut img{transform:translate(-50%,-58%) scale(1.09)!important}
+.dish .ph .tag{z-index:2}
+.dsheet .dimg.cut{min-height:250px;border-radius:22px;border:0!important}
+.dsheet .dimg.cut img{position:relative;width:84%;height:235px;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.5));animation:rise .55s cubic-bezier(.15,1.2,.35,1)}
+.dsheet .dimg.cut.line img{width:64%;height:190px}
+@keyframes rise{from{transform:translateY(50px) scale(.7) rotate(-12deg);opacity:0}}
+.rev .ph.cut img{width:100%;height:100%;object-fit:contain;padding:3px;position:relative}
+/* flying plate */
+.fly{position:fixed;z-index:90;pointer-events:none;object-fit:contain}
+@media (min-width:900px){.stage{height:460px}}
+@media (prefers-reduced-motion:reduce){.ing img,.dsheet .dimg.cut img{animation:none!important}.hdish img{transition:none!important}}
+/* ===== same dark identity, a little lighter, with more light on the food ===== */
+html[data-t="2"]{--paper:#211b16;--line:#43382e;--muted:#c6bbac}
+html[data-t="2"] body,html[data-t="2"] .tabs{background:#211b16}
+html[data-t="2"] .top{background:rgba(33,27,22,.94)}
+html[data-t="2"] .hero{background:radial-gradient(95% 58% at 50% 27%,#8a5a12 0%,#4e3210 42%,#211b16 82%)!important}
+.halo{background:radial-gradient(closest-side,rgba(255,212,50,.62),rgba(255,160,10,.26) 55%,transparent)!important}
+.hdish img,.ing img{filter:saturate(1.12) brightness(1.08) drop-shadow(0 22px 18px rgba(0,0,0,.45)) blur(var(--b,0px))}
+html[data-t="2"] .hero p,html[data-t="2"] .facts{color:#f0e8dc}
+html[data-t="2"] .dish,html[data-t="2"] .card,html[data-t="2"] .search input,html[data-t="2"] .tab,html[data-t="2"] .open-now,html[data-t="2"] .btn-white,html[data-t="2"] .back,html[data-t="2"] .again{background:#30281f}
+html[data-t="2"] .tab[aria-pressed="true"]{background:var(--y)}
+html[data-t="2"] .dish p,html[data-t="2"] .card{color:#d8cdbf}
+html[data-t="2"] .tab small,html[data-t="2"] .qbtn{background:#463b30}
+html[data-t="2"] .tab[aria-pressed="true"] small{background:#12100e}
+html[data-t="2"] .qbtn.add{background:var(--y)}
+html[data-t="2"] .dish .ph.cut,.dsheet .dimg.cut,.rev .ph.cut{background:radial-gradient(74% 66% at 50% 42%,#c48a1e 0%,#76500f 52%,#402b0e 100%)!important}
+.ph.cut img,.dimg.cut img{filter:saturate(1.1) brightness(1.07) drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+html[data-t="2"] .order{background:rgba(42,35,28,.97)}
+html[data-t="2"] .sheet{background:#2a231c}
+html[data-t="2"] .rev,html[data-t="2"] .field input,html[data-t="2"] .field select,html[data-t="2"] .field textarea,html[data-t="2"] .locbtn{background:#372e25}
+html[data-t="2"] .note,html[data-t="2"] .foot{color:#b3a798}
 </style>
+<link rel="preload" as="image" href="cut/alfredo.webp">
 </head>
 <body>
 
@@ -416,7 +479,7 @@ html[data-t="3"] .field input, html[data-t="3"] .field select, html[data-t="3"] 
       <div class="facts" id="facts"></div>
       <div class="open-now" id="openNow"></div>
     </div>
-    <div class="plate"><img id="heroImg" src="img/alfredo.jpg" alt="" width="602" height="440" fetchpriority="high"><span class="tag" id="heroTag"></span></div>
+    <div class="plate"><img id="heroImg" src="img/alfredo.jpg" alt="" width="602" height="440" loading="lazy"><span class="tag" id="heroTag"></span></div>
   </div>
 </section>
 
@@ -723,7 +786,7 @@ let curUpdated = null;
 function applyCfg(c) {
   const rs = document.documentElement.style, k = c.colors, now = Date.now();
   rs.setProperty('--y', k.y); rs.setProperty('--y2', mix(k.y, 255, .35)); rs.setProperty('--red', k.red); rs.setProperty('--red-d', mix(k.red, 0, .25)); if (!document.documentElement.dataset.t) { rs.setProperty('--ink', k.ink); rs.setProperty('--paper', k.paper) }
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = document.documentElement.dataset.t === '2' ? '#12100E' : k.y;
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = document.documentElement.dataset.t === '2' ? '#211B16' : k.y;
   MENU.length = 0;
   c.menu.filter(g => !g.hid).forEach(g => { const items = g.items.filter(i => !i.hid).map(i => { const o = Object.assign({}, i); if (o.off != null && (!o.until || o.until > now)) { o.old = o.p; o.p = o.off } return o }); if (items.length) MENU.push({ id: g.id, ar: g.ar, en: g.en, items }) });
   ALL.length = 0; MENU.forEach(g => g.items.forEach(i => ALL.push(i)));
@@ -751,6 +814,77 @@ function applyCfg(c) {
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 async function fetchCfg() { try { const c = new AbortController(); setTimeout(() => c.abort(), 5000); const r = await fetch(API + '/config', { signal: c.signal, cache: 'no-store' }); return r.ok ? await r.json() : null } catch (e) { return null } }
 function useCfg(j) { if (!j || !j.config || j.updated === curUpdated) return false; curUpdated = j.updated; applyCfg(j.config); try { localStorage.setItem('cp-cfg', JSON.stringify(j)) } catch (e) {} renderAll(); return true }
+/* ===== v3 ===== */
+/* cut-out versions of the current photos. Keyed by picture, so a new photo uploaded from the panel is shown as it is. */
+const CUTS = {"/img/zloeb7yy1lco": "alfredo", "/img/fysxtk7v6twq": "arrab", "m-rigatoni": "rigpesto", "/img/6axts9ojxl8o": "shrimprose", "/img/v6qtw0vjmfcv": "mac", "/img/nmfuekpfty27": "lasagna", "/img/sc2fvgqtl03a": "tagpesto", "m-quattro": "quattro", "m-currypasta": "currypasta", "/img/hc4w1v09jd39": "fries", "/img/grre1mn5g6wo": "wedges", "/img/pru25krrsxc8": "curly", "m-wings": "wings", "m-mozz": "mozz", "m-cheeseballs": "cheeseballs", "m-steakballs": "steakballs", "/img/78dy4ezs3nww": "caesar", "m-tuna": "tuna", "m-shrimpsal": "shrimpsal", "m-italian": "italian", "m-crab": "crab", "/img/71kdbjnw9ttk": "sandsteak", "m-fajita": "fajita", "m-zinger": "zinger", "m-pesto": "sandpesto", "m-sicilian": "sicilian", "m-mushburger": "mushburger", "m-turkey": "turkeyburger", "m-double": "double", "m-chickburger": "chickburger", "crunchy": "crunchy", "/img/9du89othvpue": "chickmush", "m-saffron": "saffron", "m-curry": "chickcurry", "m-cajun": "cajun", "m-shrimpcurry": "shrimpcurry", "/img/nfz3z043as5n": "crispy", "/img/2hy3vq0n3euo": "nuggets", "m-chickpesto": "chickpesto", "potato": "bakedpotato", "m-xfajita": "xfajita", "m-xsojok": "xsojok", "m-xtawouk": "xtawouk", "m-kidsnug": "kidsnug", "m-kidscris": "kidscris"};
+const cutOf = (i) => CUTS[i.pic || i.ph];
+const isLine = (i) => !i.pic && /^m-/.test(i.ph || '') && !/kids/.test(i.ph);
+{ /* draw every dish on the same stage */
+  const t0 = thumb, d0 = dishHTML;
+  thumb = function (i) { const c = cutOf(i); return c ? '<div class="ph cut' + (isLine(i) ? ' line' : '') + '"><img src="cut/' + c + '.webp" alt="' + i[lang] + '" loading="lazy" decoding="async" width="124" height="124">' : t0(i) };
+  dishHTML = function (id) { const i = ALL.find(x => x.id === id), c = i && cutOf(i), h = d0(id); return c ? h.replace(/<div class="dimg"><img src="[^"]*"/, '<div class="dimg cut' + (isLine(i) ? ' line' : '') + '"><img src="cut/' + c + '.webp"') : h };
+  const r0 = renderReview;
+  renderReview = function () { r0(); const L = totals().lines; document.querySelectorAll('#revList .rev').forEach((e, k) => { const c = L[k] && cutOf(L[k]), p = e.querySelector('.ph'); if (c && p) { p.classList.add('cut'); const m = p.querySelector('img'); if (m) m.src = 'cut/' + c + '.webp' } }) };
+}
+/* hero */
+{
+  const wrap = document.querySelector('.hero > .wrap'), hero = document.querySelector('.hero'), box = document.createElement('div');
+  box.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center';
+  /* name, x%, y%, size px, depth, rotation, blur */
+  const ING = [['penne', -39, -25, 78, -120, 10, 1], ['tom', 37, -29, 62, -60, 8, 0], ['basil1', -35, 25, 84, 110, -14, 0], ['far', 35, 21, 78, 90, 12, 0], ['rig', 24, -42, 54, -190, 24, 1.6], ['penne2', -24, 41, 58, 170, 18, 0], ['parsley', 17, 42, 62, 60, 160, 0], ['tom', -17, -43, 34, -220, -20, 2], ['far', -45, 2, 44, -160, 70, 1.4]];
+  box.innerHTML = '<button type="button" class="stage" id="stage" aria-label="Open this dish"><span class="halo"></span><canvas id="fxB"></canvas><span class="rig" id="rig"><span class="hdish"><img id="hd" class="pre" alt=""></span>' +
+    ING.map((g, k) => '<span class="ing" data-k="' + k + '" style="width:' + g[3] + 'px"><img src="cut/' + g[0] + '.webp" alt="" style="--r:' + g[5] + ';--b:' + g[6] + 'px;--t:' + (5 + k % 4) + 's;--dl:-' + k * 1.3 + 's"></span>').join('') + '</span><canvas id="fxF"></canvas></button><button type="button" class="htag" id="htag"></button>';
+  wrap.prepend(box);
+  /* dishes in turn */
+  const list = () => ['alfredo', 'shrimprose', 'lasagna', 'crunchy', 'arrab'].map(k => ALL.find(i => i.id === k)).filter(i => i && !i.out && cutOf(i));
+  let at = 0; const hd = $('hd');
+  function show(first) {
+    const l = list(); box.hidden = false; if (!l.length) { $('htag').hidden = true; return }
+    const i = l[at % l.length]; const put = () => { hd.className = 'pre'; hd.src = 'cut/' + cutOf(i) + '.webp'; hd.alt = i[lang]; $('htag').innerHTML = i[lang] + '<b class="ltr">' + T[lang].money(i.p) + '</b>'; $('htag').dataset.id = $('stage').dataset.id = i.id; const go = () => { void hd.offsetWidth; hd.className = 'in' }; hd.decode ? hd.decode().then(go, go) : go() };
+    if (first || RM) put(); else { hd.className = 'out'; setTimeout(put, 430) }
+    const n = l[(at + 1) % l.length]; new Image().src = 'cut/' + cutOf(n) + '.webp';
+  }
+  heroTag = function () { const l = list(), i = l[at % l.length]; if (i && hd.getAttribute('src')) { $('htag').innerHTML = i[lang] + '<b class="ltr">' + T[lang].money(i.p) + '</b>' } };
+  $('stage').onclick = $('htag').onclick = (e) => { const id = e.currentTarget.dataset.id; if (id) openDish(id) };
+
+  /* one loop for parallax, and steam; it stops when the hero is off screen */
+  const rig = $('rig'), els = [...box.querySelectorAll('.ing')], B = $('fxB'), F = $('fxF'), stage = $('stage');
+  let on = false, tx = 0, ty = 0, x = 0, y = 0, w = 0, h = 0, t0 = 0, raf3 = 0;
+  const spr = (stops) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(s => r.addColorStop(s[0], s[1])); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c };
+  const puff = spr([[0, 'rgba(255,246,228,.5)'], [.5, 'rgba(255,246,228,.16)'], [1, 'rgba(255,246,228,0)']]);
+  const st = Array.from({ length: 16 }, (_, k) => ({ p: k / 16, s: Math.random() * 6.3, o: Math.random() - .5 }));
+  function size() { w = stage.clientWidth; h = stage.clientHeight; for (const c of [B, F]) { c.width = w; c.height = h } }
+  size(); addEventListener('resize', size);
+  const place = (now) => {
+    const u = RM ? 1 : Math.min(1, (now - t0) / 1300), e = u === 1 ? 1 : 1 - Math.pow(1 - u, 4);
+    els.forEach((el, k) => { const g = ING[k], z = g[4]; el.style.transform = 'translate3d(calc(-50% + ' + (g[1] / 100 * w * e + x * z * .13).toFixed(1) + 'px),calc(-50% + ' + (g[2] / 100 * h * e + y * z * .13).toFixed(1) + 'px),' + (z * e).toFixed(0) + 'px) scale(' + (.2 + .8 * e).toFixed(3) + ')' });
+    rig.style.transform = 'rotateY(' + (x * 13).toFixed(2) + 'deg) rotateX(' + (-y * 11).toFixed(2) + 'deg)';
+  };
+  function frame(now) {
+    if (!on) { raf3 = 0; return }
+    if (!t0) t0 = now; x += (tx - x) * .07; y += (ty - y) * .07; place(now);
+    const b = B.getContext('2d'), f = F.getContext('2d'); f.clearRect(0, 0, w, h); b.clearRect(0, 0, w, h);
+    for (const s of st) { s.p += .0032; if (s.p > 1) { s.p = 0; s.o = Math.random() - .5 } const r = (24 + s.p * 78) * w / 390, a = Math.sin(s.p * Math.PI) * .95; f.globalAlpha = a; f.drawImage(puff, w / 2 + s.o * w * .26 + Math.sin(now / 1100 + s.s + s.p * 4) * 16 * s.p + x * 10 - r / 2, h * .47 - s.p * h * .44 - r / 2, r, r) }
+    raf3 = requestAnimationFrame(frame);
+  }
+  const start = () => { if (on && !raf3 && !RM) raf3 = requestAnimationFrame(frame) };
+  new IntersectionObserver(es => { on = es[0].isIntersecting && !document.hidden; start() }).observe(stage);
+  document.addEventListener('visibilitychange', () => { on = !document.hidden && stage.getBoundingClientRect().bottom > 0; start() });
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1)) }, { passive: true });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 28)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 32)) }, { passive: true });
+  if (RM) { place(0) }
+  { const a0 = renderAll; let first = true; renderAll = function () { a0(); if (first) { first = false; show(true) } } }
+  if (!RM) setInterval(() => { if (!on || document.querySelector('dialog[open]')) return; at++; show() }, 4600);
+}
+/* the dish flies to the order bar */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('.qbtn.add'); if (!b || RM) return;
+  const host = b.closest('.dish') || b.closest('.dsheet'), im = host && host.querySelector('.cut img'), to = $('sum'); if (!im || !to || !im.animate) return;
+  const r = im.getBoundingClientRect(), q = to.getBoundingClientRect(), c = new Image(); c.src = im.src; c.className = 'fly'; c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+  (b.closest('dialog') || document.body).append(c);
+  c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (q.left - r.left) * .4 + 'px,' + ((q.top - r.top) * .3 - 60) + 'px) scale(.8) rotate(90deg)', opacity: 1, offset: .45 }, { transform: 'translate(' + (q.left + 30 - r.left - r.width / 2) + 'px,' + (q.top - r.top - r.height / 2) + 'px) scale(.12) rotate(300deg)', opacity: .5 }], { duration: 650, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => c.remove();
+}, true);
+
 (async function boot() {
   let cached = null; try { cached = JSON.parse(localStorage.getItem('cp-cfg') || 'null') } catch (e) {}
   if (cached && cached.config) { try { useCfg(cached) } catch (e) { renderAll() } } 
