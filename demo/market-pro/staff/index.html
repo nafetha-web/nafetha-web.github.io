@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلبات خيرات | الموظفين</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12241A">
+<link rel="icon" href="../../khayrat/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../khayrat/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="طلبات خيرات">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg: #F4F5F3; --card: #fff; --ink: #12241A; --mute: #56625B; --line: #DFE3DE; --brand: #1E6B45; --deep: #12241A; --mint: #E3F1E8; --red: #C8371D; --rose: #FCEAE5; --amber: #B26A00; --sand: #FFF2D6; --blue: #1D5FA8; --sky: #E5F0FB; --hf: 'Readex Pro', system-ui, sans-serif; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px) }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent } [hidden] { display: none !important }
+html, body { height: 100% } body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.5 'IBM Plex Sans Arabic', system-ui, sans-serif; overscroll-behavior-y: none }
+h1, h2, h3, p { margin: 0 } h1, h2, h3 { font-family: var(--hf); line-height: 1.3 } img { display: block; object-fit: cover }
+button, input, a { font: inherit; color: inherit } button { cursor: pointer; border: 0; background: none; padding: 0; touch-action: manipulation } a { text-decoration: none }
+:focus-visible { outline: 3px solid #F3B53A; outline-offset: 2px; border-radius: 10px }
+.num { font-variant-numeric: tabular-nums; unicode-bidi: isolate }
+.wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px calc(120px + var(--sb)) }
+.hd { position: sticky; top: 0; z-index: 20; background: var(--deep); color: #fff; padding: calc(10px + var(--st)) 14px 10px }
+.hd > div { max-width: 692px; margin: 0 auto; display: flex; align-items: center; gap: 10px; min-height: 44px }
+.hd h1 { font-size: 19px; flex: 1; min-width: 0 } .hd h1 small { display: block; font: 500 13px/1.3 'IBM Plex Sans Arabic', sans-serif; opacity: .8 }
+.ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,.12); flex: none }
+.btn { min-height: 54px; border-radius: 16px; font: 700 16.5px/1.25 'IBM Plex Sans Arabic', sans-serif; background: var(--brand); color: #fff; padding: 8px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; text-align: center } .btn:active { transform: scale(.985) } .btn:disabled { background: #D4DAD5; color: #66716A }
+.btn.w { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line) } .btn.r { background: var(--rose); color: var(--red) } .btn.b { background: var(--blue) } .btn.s { min-height: 44px; font-size: 14.5px; border-radius: 13px; width: auto; padding: 6px 14px }
+.row { display: flex; gap: 10px; align-items: center } .g { flex: 1; min-width: 0 }
+.strip { padding: 9px 14px; text-align: center; font-weight: 600; font-size: 14px } .offl .hd::after { content: "بلا إنترنت. كمّل شغلك، منبعت كل شي لحالنا"; display: block; margin: 10px -14px -10px; padding: 8px 14px; background: #8A3420; text-align: center; font-weight: 600; font-size: 14px }
+/* login */
+.lg { min-height: 100dvh; display: grid; place-items: center; background: var(--deep); padding: 24px; color: #fff } .lg form { width: 100%; max-width: 340px; text-align: center }
+.lg img { width: 78px; height: 78px; border-radius: 22px; margin: 0 auto 18px } .lg h1 { font-size: 25px } .lg p { opacity: .8; margin: 4px 0 22px } .lg input { width: 100%; height: 62px; border-radius: 18px; border: 0; text-align: center; font: 700 28px var(--hf); letter-spacing: .3em; margin-bottom: 12px; background: #fff; color: var(--ink) } .lg .e { min-height: 24px; color: #FFB6A5; margin-top: 10px; opacity: 1; font-weight: 600 }
+/* board */
+.sec { font: 600 15px var(--hf); color: var(--mute); margin: 20px 4px 9px; display: flex; justify-content: space-between } .sec:first-child { margin-top: 4px }
+.oc { display: block; width: 100%; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin-bottom: 10px }
+.oc.new { border: 2px solid var(--brand); background: linear-gradient(180deg, #F0F9F3, #fff) } .oc.late { border-color: var(--red) }
+.oc .n { font: 700 21px/1 var(--hf) } .oc h3 { font-size: 17px } .oc p { color: var(--mute); font-size: 14px }
+.tag { border-radius: 99px; padding: 4px 11px; font-weight: 600; font-size: 13px; white-space: nowrap; background: #ECEFEB } .tag.g1 { background: var(--mint); color: var(--brand) } .tag.a { background: var(--sand); color: var(--amber) } .tag.r { background: var(--rose); color: var(--red) } .tag.b { background: var(--sky); color: var(--blue) }
+.th { display: flex; margin: 11px 0 0; gap: 6px } .th img, .th span { width: 44px; height: 44px; border-radius: 12px; background: var(--mint) } .th span { display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--brand) }
+.pb { height: 7px; border-radius: 9px; background: #E6EAE5; overflow: hidden; margin-top: 12px } .pb i { display: block; height: 100%; background: var(--brand); border-radius: 9px; transition: width .35s }
+.mt { text-align: center; padding: 54px 20px; color: var(--mute) } .mt svg { margin: 0 auto 12px; color: var(--brand) } .mt h2 { color: var(--ink); font-size: 19px; margin-bottom: 4px }
+/* picking */
+.cu { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: grid; gap: 11px } .cu p { color: var(--mute); font-size: 14.5px } .cu .nt { background: var(--sand); color: #6B4300; border-radius: 13px; padding: 9px 12px; font-weight: 600; font-size: 14.5px }
+.ais { font: 600 15.5px var(--hf); margin: 20px 4px 9px; display: flex; justify-content: space-between; color: var(--ink) } .ais span { color: var(--mute); font-size: 14px }
+.pi { background: var(--card); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 8px; overflow: hidden }
+.pi .m { display: grid; grid-template-columns: 62px minmax(0,1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: start; padding: 10px } .pi img { width: 62px; height: 62px; border-radius: 14px; background: var(--mint) }
+.pi b { display: block; font-size: 16px; line-height: 1.35 } .pi small { color: var(--mute); font-size: 13.5px; display: block }
+.qt { min-width: 58px; text-align: center; font: 700 21px/1.1 var(--hf); background: #EFF2EE; border-radius: 14px; padding: 9px 9px } .qt small { font: 500 12.5px 'IBM Plex Sans Arabic'; color: var(--mute) }
+.pi .f { display: flex; border-top: 1px solid #EDF0EC } .pi .f button { flex: 1; min-height: 48px; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 7px } .pi .f button + button { border-inline-start: 1px solid #EDF0EC } .pi .f .y { color: var(--brand) } .pi .f .n { color: var(--red); flex: .62 }
+.pi.ok, .pi.sub, .pi.gone { background: #F8FAF7 } .pi.ok .m, .pi.gone .m { opacity: .72 } .pi.ok .qt, .pi.sub .qt { background: var(--brand); color: #fff } .pi.gone b { text-decoration: line-through } .pi.gone .qt { background: #D9DDD8 }
+.pi.ask { border: 2px solid #E9B44C } .pi.ask .bx { background: var(--sand); padding: 11px 12px; display: grid; gap: 10px; font-size: 14.5px }
+.undo { color: var(--mute); font-weight: 600; font-size: 14px; min-width: 52px; min-height: 48px }
+.dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 25; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 11px 14px calc(11px + var(--sb)) } .dock > div { max-width: 692px; margin: 0 auto; display: grid; gap: 9px }
+.big { font: 700 34px/1.1 var(--hf) }
+/* tabs */
+.tabs { position: fixed; inset-inline: 0; bottom: 0; z-index: 25; background: #fff; border-top: 1px solid var(--line); padding: 6px 14px calc(6px + var(--sb)) } .tabs > div { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: 1fr 84px 1fr; align-items: center }
+.tabs button { min-height: 54px; display: grid; justify-items: center; align-content: center; gap: 2px; font-weight: 600; font-size: 13.5px; color: var(--mute); position: relative } .tabs .on { color: var(--brand) } .tabs em { position: absolute; top: 2px; inset-inline-start: calc(50% + 8px); background: var(--red); color: #fff; font: 700 12px/20px var(--hf); min-width: 20px; border-radius: 99px; padding: 0 5px }
+.tabs .cam { width: 66px; height: 66px; border-radius: 50%; background: var(--brand); color: #fff; margin: -28px auto 0; box-shadow: 0 8px 20px -6px rgba(30,107,69,.7), 0 0 0 5px #fff }
+/* products */
+.inp { width: 100%; min-height: 52px; border-radius: 15px; border: 1.5px solid var(--line); background: #fff; padding: 0 14px; font-size: 16px } .inp:focus { outline: 0; border-color: var(--brand) } label.l { font-weight: 600; font-size: 14px; display: block; margin: 0 2px 6px }
+.pr { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 11px; align-items: center; width: 100%; text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px 10px; margin-top: 8px } .pr img { width: 52px; height: 52px; border-radius: 12px; background: var(--mint) } .pr b { display: block; font-size: 15px; line-height: 1.35 } .pr small { color: var(--mute); font-size: 13.5px } .pr .p { font: 700 16px var(--hf); text-align: end } .pr.out { opacity: .62 } .pr .d { font: 600 13px 'IBM Plex Sans Arabic'; display: block; color: var(--mute) } .pr .d.u { color: var(--red) } .pr .d.k { color: var(--brand) }
+.ch { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px } .ch::-webkit-scrollbar { display: none } .ch button { flex: none; min-height: 44px; border-radius: 99px; padding: 0 15px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; font-size: 14.5px } .ch .on { background: var(--deep); color: #fff; box-shadow: none }
+/* sheet */
+.ov { position: fixed; inset: 0; background: rgba(10,22,15,.5); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s } .ov.on { opacity: 1; pointer-events: auto }
+.sh { position: fixed; z-index: 41; inset-inline: 0; bottom: 0; max-width: 720px; margin: 0 auto; background: var(--bg); border-radius: 26px 26px 0 0; max-height: 92dvh; display: flex; flex-direction: column; transform: translateY(105%); visibility: hidden; transition: transform .28s cubic-bezier(.2,.85,.25,1), visibility .28s } .sh.on { transform: none; visibility: visible }
+.sh header { display: flex; align-items: center; gap: 12px; padding: 16px 18px 10px } .sh header h2 { flex: 1; font-size: 19px } .sh .cl { width: 44px; height: 44px; border-radius: 50%; background: #E5E9E4; display: grid; place-items: center; flex: none } .sh .bd { overflow: auto; padding: 4px 18px calc(18px + var(--sb)); display: grid; gap: 13px; align-content: start }
+.sm { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 17px; padding: 9px; border: 1px solid var(--line) } .sm img { width: 58px; height: 58px; border-radius: 13px } .sm b { display: block; line-height: 1.35 } .sm small { color: var(--mute); font-size: 14px }
+.wg { text-align: center; background: #fff; border-radius: 20px; padding: 14px; border: 1px solid var(--line) } .wg .v { font: 700 46px/1.1 var(--hf) } .wg .v small { font-size: 20px; color: var(--mute) } .wg p { color: var(--mute); font-size: 15px } .wg.bad { background: var(--sand); border-color: #EBCB8C } .wg.bad p { color: #6B4300; font-weight: 600 }
+.kp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr } .kp button { height: 60px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font: 600 25px var(--hf) } .kp button:active { background: var(--mint) }
+.stp { display: inline-grid; grid-template-columns: 52px 74px 52px; align-items: center; text-align: center; background: #fff; border-radius: 16px; border: 1px solid var(--line); font: 700 19px var(--hf) } .stp button { height: 52px; font-size: 25px; color: var(--brand) }
+.sw { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 11px 14px; font-weight: 600; cursor: pointer; min-height: 54px } .sw input { appearance: none; width: 50px; height: 30px; border-radius: 99px; background: #CDD4CE; position: relative; transition: .2s; flex: none; margin: 0 } .sw input::after { content: ""; position: absolute; width: 24px; height: 24px; top: 3px; inset-inline-start: 3px; border-radius: 50%; background: #fff; transition: .2s } .sw input:checked { background: var(--brand) } .sw input:checked::after { inset-inline-start: 23px } .sw span { flex: 1 } .sw small { display: block; font-weight: 400; color: var(--mute) }
+/* camera */
+.cam-v { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff } .cam-v video { width: 100%; height: 100%; object-fit: cover } .cam-v .t { position: absolute; inset-inline: 0; top: 0; padding: calc(12px + var(--st)) 14px 30px; display: flex; gap: 10px; align-items: center; background: linear-gradient(#000B, #0000) } .cam-v .t h2 { flex: 1; font-size: 18px; text-align: center }
+.fr { position: absolute; left: 50%; top: 42%; width: min(82vw, 400px); height: 190px; transform: translate(-50%, -50%); border-radius: 24px; box-shadow: 0 0 0 200vmax rgba(0,0,0,.5), inset 0 0 0 3px #fff; transition: box-shadow .15s } .fr.hit { box-shadow: 0 0 0 200vmax rgba(0,0,0,.5), inset 0 0 0 6px #4BD98A } .fr::after { content: ""; position: absolute; left: 18px; right: 18px; top: 50%; height: 2px; background: #FF5A3C; animation: scan 1.8s ease-in-out infinite alternate } @keyframes scan { from { top: 18% } to { top: 82% } }
+.cam-v .bt { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 18px calc(20px + var(--sb)); background: linear-gradient(#0000, #000C); display: grid; gap: 12px; text-align: center } .cam-v .bt > * { max-width: 460px; width: 100%; margin: 0 auto } .cam-v .btn.w { background: rgba(255,255,255,.16); color: #fff; box-shadow: none }
+.ph { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center } .ph img, .ph .no { width: 112px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid var(--line); object-fit: contain } .ph .no { display: grid; place-items: center; color: var(--mute) }
+.toast { position: fixed; z-index: 90; left: 50%; bottom: calc(104px + var(--sb)); transform: translate(-50%, 16px); background: var(--deep); color: #fff; border-radius: 99px; padding: 11px 20px; font-weight: 600; opacity: 0; pointer-events: none; transition: .22s; max-width: 90vw; text-align: center } .toast.on { opacity: 1; transform: translate(-50%, 0) }
+@media (max-height: 720px) { .kp button { height: 46px; font-size: 21px } .wg { padding: 9px } .wg .v { font-size: 34px } .sh .bd { gap: 10px } .sm img { width: 44px; height: 44px } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+.num { direction: ltr; display: inline-block } .num[hidden] { display: none } .wg .v, .stp { direction: rtl } .stp { display: inline-grid } .wg .v { display: block } .pr .p { text-align: left } .inp.num { display: block }
+.sh .bd { grid-template-columns: minmax(0, 1fr) }
+.qt { line-height: 1.1 } .qt small { display: block; margin-top: 3px } .pi.ok .qt small, .pi.sub .qt small { color: #fff }
+.th span { flex: none } .pi .bx b { display: inline }
+.toast { width: max-content } .dock { background: #fff }
+img.fit { object-fit: contain; background: #fff !important }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="ov" id="ov"></div><section class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><header><h2 id="shT"></h2><button class="cl" data-close aria-label="سكّر"></button></header><div class="bd" id="shB"></div></section>
+<div id="cam" class="cam-v" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const API = 'https://market-pro-demo-api.nafetha-web.workers.dev', $ = (s, r = document) => r.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), usd = (n) => '$' + Number(n).toFixed(2), N = (x) => '<span class="num">' + x + '</span>', kgT = (n) => +Number(n).toFixed(3);
+const img = (u) => !u ? '../../khayrat/img/icon-192.png' : u.startsWith('/img/') ? API + u : /^(data|https):/.test(u) ? u : '../../khayrat/' + u;
+const im = (u) => 'src="' + esc(img(u)) + '"' + (/^(\/img\/|data|https)/.test(u || '') ? ' class="fit"' : '');
+const sv = (d, s = 22, w = 2.2) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const I = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M9 5l7 7-7 7"/>', call: '<path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>', wa: '<path d="M20 11.500a8 8 0 0 1-11.800 7L4 20l1.500-4A8 8 0 1 1 20 11.500z"/>', scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M12 8v8M16 8v8"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>', scale: '<path d="M4 7h16v13H4zM8 11a5 5 0 0 1 8 0zM12 11l1.500-2"/>', bike: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.800"/><circle cx="17" cy="18" r="1.800"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>', bolt: '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>', out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/>' };
+const CATS = [['veg', 'خضرة وفواكه'], ['bak', 'مخبوزات'], ['dai', 'ألبان وأجبان وبيض'], ['meat', 'لحوم ودجاج'], ['pan', 'مونة وزيوت'], ['can', 'معلّبات'], ['frz', 'مجمّدات'], ['snk', 'سناكس وحلويات'], ['hot', 'قهوة وشاي'], ['drk', 'مشروبات وعصائر'], ['cln', 'منظّفات'], ['care', 'عناية شخصية']], CN = Object.fromEntries(CATS);
+$('.cl').innerHTML = sv(I.x, 20);
+let pin = '', orders = [], prods = [], prev = '', skew = 0, view = 'board', cur = 0, q = '', online = true, queue = [], ac = null, seenNew = new Set(), qq = '';
+try { pin = localStorage.getItem('mp_pin') || '' } catch (e) {}
+const now = () => Date.now() + skew, ago = (t) => { const m = Math.max(0, Math.floor((now() - t) / 6e4)); return m < 1 ? 'هلّق' : m < 60 ? 'من ' + N(m) + ' د' : 'من ' + N(Math.floor(m / 60)) + ' س' };
+function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(e.t); e.t = setTimeout(() => e.classList.remove('on'), 2200) }
+function snd(fs, d = .13, v = .2) { try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); const g = ac.createGain(); g.gain.value = v; g.connect(ac.destination); fs.forEach((f, i) => { const o = ac.createOscillator(); o.frequency.value = f; o.connect(g); o.start(ac.currentTime + i * d * 1.25); o.stop(ac.currentTime + i * d * 1.25 + d) }) } catch (e) {} }
+const buzz = (p) => navigator.vibrate && navigator.vibrate(p);
+async function api(p, b) {
+  const r = await fetch(API + p, { method: b ? 'POST' : 'GET', cache: 'no-store', headers: { Authorization: 'Bearer ' + pin, ...(b ? { 'Content-Type': 'application/json' } : {}) }, body: b ? JSON.stringify(b) : undefined });
+  const j = await r.json().catch(() => ({ ok: false })); if (r.status === 401) { logout(); throw new Error('auth') } if (r.status === 429) j.error = 'wait'; return j;
+}
+function logout() { pin = ''; try { localStorage.removeItem('mp_pin') } catch (e) {} view = 'board'; closeSh(); closeCam(); draw() }
+/* ---- data ---- */
+const line = (x) => x.s === 'gone' ? 0 : (x.s === 'sub' || x.s === 'ask') && x.r ? x.r.p * (x.r.w || x.r.q) : x.p * (x.w || x.q);
+const tot = (o) => o.items.reduce((s, x) => s + Math.round(line(x) * 100) / 100, 0) + o.fee, open = (o) => o.items.filter((x) => x.s === 'todo' || x.s === 'ask').length;
+const get = (n) => orders.find((o) => o.n === n);
+function put(o) { const i = orders.findIndex((x) => x.n === o.n); if (i < 0) orders.unshift(o); else if (o.v >= orders[i].v) orders[i] = o }
+async function pull(force) {
+  if (!pin || (document.hidden && !force)) return;
+  try {
+    const j = await api('/board'); setOnline(true); if (!j.ok) return; skew = j.now - Date.now();
+    if (queue.length) return; const sig = JSON.stringify(j.orders.map((o) => [o.n, o.v])), was = JSON.stringify(orders.map((o) => [o.n, o.v]));
+    const before = new Map(orders.map((o) => [o.n, o])); orders = j.orders;
+    j.orders.forEach((o) => { const b = before.get(o.n); if (b) o.items.forEach((x, i) => { const y = b.items[i]; if (y && y.s === 'ask' && x.s !== 'ask' && x.by === 'cust') { snd(x.s === 'sub' ? [880, 1175] : [440, 330]); buzz(150); toast(x.s === 'sub' ? 'الزبون وافق على البديل ✓' : 'الزبون بدو يانا نشيل الغرض') } }) });
+    ring(); if (sig !== was) draw(); else ticks();
+  } catch (e) { if (e.message !== 'auth') setOnline(false) }
+}
+function ring() { const nw = orders.filter((o) => o.status === 'new'); if (nw.some((o) => !seenNew.has(o.n))) { nw.forEach((o) => seenNew.add(o.n)); snd([784, 988, 1318], .16, .3); buzz([200, 90, 200]) } document.title = (nw.length ? '(' + nw.length + ') ' : '') + 'طلبات خيرات' }
+setInterval(() => { if (pin && !document.hidden && orders.some((o) => o.status === 'new')) snd([784, 988], .14, .16) }, 25000);
+async function pullP() { if (!pin) return; try { const j = await api('/products'); if (j.ok && j.rev !== prev) { prev = j.rev; prods = j.items; if (view === 'prods') draw() } } catch (e) {} }
+function setOnline(v) { if (v !== online) { online = v; draw(); if (v) flush() } }
+/* every tap shows at once, then goes to the server in order; with no internet it waits and is sent later */
+let flushing = false;
+function act(n, a, x = {}) {
+  const o = get(n); if (!o) return; const it = o.items[x.i];
+  if (it) { if (o.status === 'new') o.status = 'pick'; if (a === 'ok') it.s = 'ok'; if (a === 'undo') { it.s = 'todo'; delete it.w; delete it.r } if (a === 'gone') { it.s = 'gone'; delete it.r; delete it.w } if (a === 'weight') { if (it.s === 'sub' && it.r) it.r.w = x.w; else { it.w = x.w; it.s = 'ok' } } if (a === 'agree') it.s = 'sub'; if (a === 'sub') { it.r = { ...x.pr, q: x.q }; it.at = now(); it.s = it.pol === 'swap' ? 'sub' : 'ask'; delete it.w } }
+  else if (a === 'start' || a === 'back') o.status = 'pick'; else o.status = a === 'cancel' ? 'cancel' : a;
+  const { pr, ...b } = x; queue.push({ n, a, ...b, ...(pr ? { pid: pr.id } : {}) }); draw(); flush();
+}
+async function flush() {
+  if (flushing) return; flushing = true;
+  while (queue.length) {
+    try { const j = await api('/act', queue[0]); queue.shift(); if (j.order && !queue.some((y) => y.n === j.order.n)) put(j.order); if (!j.ok) { toast(j.error === 'open' ? 'بعد في أغراض ما خلصت' : j.error === 'late' ? 'تغيّر الطلب من مكان تاني، حدّثناه' : 'ما زبط، جرّب مرة تانية'); buzz(300) } draw() }
+    catch (e) { if (e.message === 'auth') { queue = []; break } setOnline(false); await new Promise((r) => setTimeout(r, 3000)) }
+  }
+  flushing = false; if (!online) setOnline(true);
+}
+/* ---- screens ---- */
+const PAY = { cash: 'كاش', whish: 'Whish' }, POL = { ask: ['بدو نسألو قبل', 'a'], swap: ['بدّلو فوراً', 'g1'], drop: ['ما بدو بديل', 'r'] };
+function draw() {
+  document.body.classList.toggle('offl', !online); const y = scrollY, f = document.activeElement && document.activeElement.id === 'q';
+  $('#app').innerHTML = !pin ? login() : (view === 'order' && get(cur) ? order(get(cur)) : view === 'prods' ? plist() : board()) + (view === 'order' && get(cur) ? '' : tabs());
+  scrollTo(0, y); if (f) { const e = $('#q'); e.focus(); e.setSelectionRange(99, 99) }
+}
+const ticks = () => $$('[data-ago]').forEach((e) => e.innerHTML = ago(+e.dataset.ago));
+const login = () => '<div class="lg"><form id="lf"><img src="../../khayrat/img/icon-192.png" alt=""><h1>طلبات خيرات</h1><p>شاشة الموظفين</p><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" aria-label="رمز الدخول" placeholder="••••••"><button class="btn">دخول</button><p class="e" id="le"></p></form></div>';
+const tabs = () => { const n = orders.filter((o) => o.status === 'new').length; return '<nav class="tabs"><div><button data-v="board" class="' + (view === 'board' ? 'on' : '') + '">' + sv(I.list) + 'الطلبات' + (n ? '<em class="num">' + n + '</em>' : '') + '</button><button class="cam" data-scan aria-label="صوّر باركود">' + sv(I.scan, 30) + '</button><button data-v="prods" class="' + (view === 'prods' ? 'on' : '') + '">' + sv(I.box) + 'المنتجات</button></div></nav>' };
+function ocard(o) {
+  const d = o.items.length - open(o), a = o.items.filter((x) => x.s === 'ask').length, late = o.status === 'new' && now() - o.created > 6e5;
+  const tg = { new: '<span class="tag g1">جديد</span>', pick: a ? '<span class="tag a">ناطر الزبون</span>' : '<span class="tag b">عم يتجهّز</span>', ready: '<span class="tag g1">جاهز</span>', out: '<span class="tag b">بالطريق</span>' }[o.status];
+  return '<button class="oc ' + o.status + (late ? ' late' : '') + '" data-o="' + o.n + '"><div class="row"><span class="n num">' + o.n + '</span><div class="g"><h3>' + esc(o.name) + '</h3><p>' + esc(o.area) + ' · ' + esc(o.slot) + '</p></div><div style="text-align:end">' + tg + '<p data-ago="' + o.created + '" style="margin-top:4px' + (late ? ';color:var(--red);font-weight:600' : '') + '">' + ago(o.created) + '</p></div></div>' +
+    '<div class="row"><div class="th g">' + o.items.slice(0, 4).map((x) => '<img ' + im(x.img) + ' alt="" width="44" height="44">').join('') + (o.items.length > 4 ? '<span class="num">+' + (o.items.length - 4) + '</span>' : '') + '</div><b class="num" style="font:700 18px var(--hf);margin-top:11px">' + usd(tot(o)) + '</b></div>' + (o.status === 'pick' ? '<div class="pb"><i style="width:' + d / o.items.length * 100 + '%"></i></div>' : '') + '</button>';
+}
+function board() {
+  const g = (s) => orders.filter((o) => o.status === s).sort((a, b) => a.created - b.created), S = [['new', 'جديدة، ناطرة تبلّش'], ['pick', 'عم تتجهّز'], ['ready', 'جاهزة للتوصيل'], ['out', 'بالطريق']].map(([k, t]) => [t, g(k)]).filter((x) => x[1].length), dn = orders.filter((o) => o.status === 'done' && now() - o.created < 864e5);
+  return '<header class="hd"><div><h1>الطلبات<small>' + (dn.length ? 'خلص اليوم ' + N(dn.length) + ' بمجموع ' + N(usd(dn.reduce((s, o) => s + o.t.total, 0))) : 'خيرات ماركت') + '</small></h1><button class="ic" data-logout aria-label="خروج">' + sv(I.out) + '</button></div></header><main class="wrap">' + (S.length ? S.map(([t, l]) => '<div class="sec"><span>' + t + '</span>' + N(l.length) + '</div>' + l.map(ocard).join('')).join('') : '<div class="mt">' + sv(I.ok, 54, 1.8) + '<h2>ما في طلبات ناطرة</h2><p>أول ما يوصل طلب بترنّ الشاشة لحالها</p></div>') + '</main>';
+}
+function item(o, x) {
+  const r = x.r && (x.s === 'sub' || x.s === 'ask') ? x.r : null, y = r || x, w = y.w, can = ['new', 'pick'].includes(o.status);
+  const Q = '<span class="qt num">' + (y.kg ? kgT(w || y.q) + '<small>كيلو</small>' : (y.q > 1 ? '×' : '') + y.q) + '</span>';
+  let s = esc(y.kg ? 'بالكيلو' : y.uar) + ' · ' + N(usd(y.p)); if (x.s === 'sub') s = 'بدل: ' + esc(x.ar); if (x.s === 'gone') s = 'انشال من الحساب'; if (w) s = 'مطلوب ' + N(kgT(y.q)) + ' ك · صار ' + N(usd(y.p * w));
+  const top = '<div class="m">' + '<img ' + im(y.img) + ' alt="" loading="lazy"><div><b>' + esc(y.ar) + '</b><small>' + s + '</small></div>' + Q + '</div>';
+  if (x.s === 'todo') return '<article class="pi">' + top + (can ? '<div class="f">' + (x.kg ? '<button class="y" data-w="' + x.i + '">' + sv(I.scale, 20) + 'اوزن</button>' : '<button class="y" data-ok="' + x.i + '">' + sv(I.ok, 20) + 'لقيتو</button>') + '<button class="n" data-miss="' + x.i + '">ناقص</button></div>' : '') + '</article>';
+  if (x.s === 'ask') return '<article class="pi ask">' + top + '<div class="bx"><div><b>ناطر موافقة الزبون</b> · <span data-ago="' + x.at + '">' + ago(x.at) + '</span><br>بدل: ' + esc(x.ar) + '</div><div class="row"><a class="btn s w g" href="tel:' + esc(o.phone) + '">' + sv(I.call, 18) + 'اتصل</a><button class="btn s g" data-agree="' + x.i + '">وافق عالتلفون</button><button class="btn s r" data-gone="' + x.i + '">شيلو</button></div></div></article>';
+  return '<article class="pi ' + x.s + '"><div class="row" style="padding-inline-end:8px"><div class="g">' + top + '</div>' + (can ? (x.s === 'sub' && x.r.kg && !x.r.w ? '<button class="btn s" data-w="' + x.i + '">اوزن</button>' : '') + '<button class="undo" data-undo="' + x.i + '">تراجع</button>' : '') + '</div></article>';
+}
+function order(o) {
+  const left = open(o), a = o.items.filter((x) => x.s === 'ask').length, d = o.items.length - left, by = CATS.map(([k, t]) => [t, o.items.filter((x) => x.c === k)]).filter((x) => x[1].length), wn = o.items.filter((x) => x.s === 'sub' && x.r.kg && !x.r.w).length;
+  const tel = o.phone.replace(/\D/g, ''), wa = tel.length <= 8 ? '961' + tel.replace(/^0/, '') : tel;
+  const ST = { new: 'جديد', pick: 'عم يتجهّز', ready: 'جاهز', out: 'بالطريق', done: 'وصل', cancel: 'ملغي' };
+  const dock = { new: '<button class="btn" data-a="start">بلّش التجهيز</button>',
+    pick: '<div class="row"><div class="g"><b class="num">' + d + '</b> من <b class="num">' + o.items.length + '</b> جهزوا' + (a ? ' · <span style="color:var(--amber);font-weight:600">' + (a === 1 ? 'غرض ناطر الزبون' : N(a) + ' ناطرين الزبون') + '</span>' : '') + '</div><b class="num" style="font:700 20px var(--hf)">' + usd(tot(o)) + '</b></div><button class="btn" data-a="ready"' + (left || wn ? ' disabled' : '') + '>' + (left ? 'باقي ' + N(left) : wn ? 'اوزن البديل أول' : sv(I.ok) + 'الطلب جاهز') + '</button>',
+    ready: '<button class="btn b" data-a="out">' + sv(I.bike) + 'طلع مع الدليفري</button><button class="btn w" data-a="back" style="min-height:46px">رجّعو للتجهيز</button>', out: '<button class="btn" data-a="done">' + sv(I.ok) + 'وصل وقبضنا ' + N(usd(tot(o))) + '</button>' }[o.status];
+  return '<header class="hd"><div><button class="ic" data-v="board" aria-label="رجوع">' + sv(I.back) + '</button><h1>طلب ' + N(o.n) + '<small>' + ST[o.status] + ' · ' + '<span data-ago="' + o.created + '">' + ago(o.created) + '</span></small></h1><a class="ic" href="tel:' + esc(o.phone) + '" aria-label="اتصل بالزبون">' + sv(I.call, 20) + '</a><a class="ic" href="https://wa.me/' + wa + '" target="_blank" rel="noopener" aria-label="واتساب">' + sv(I.wa, 20) + '</a></div></header><main class="wrap" style="padding-bottom:calc(170px + var(--sb))">' +
+    '<section class="cu"><div class="row"><div class="g"><h2 style="font-size:19px">' + esc(o.name) + '</h2><p>' + esc(o.area) + ' · ' + esc(o.addr) + '</p></div><span class="tag">' + PAY[o.pay] + '</span></div><p>' + esc(o.slot) + '</p>' + (o.notes ? '<div class="nt">' + esc(o.notes) + '</div>' : '') + (['ready', 'out', 'done'].includes(o.status) ? '<div class="row" style="border-top:1px dashed var(--line);padding-top:12px"><div class="g">المجموع النهائي<p>' + (o.fee ? 'مع توصيل ' + N(usd(o.fee)) : 'التوصيل مجاني') + (Math.abs(o.t.total - o.was) >= .01 ? ' · كان ' + N(usd(o.was)) : '') + '</p></div><span class="big num">' + usd(tot(o)) + '</span></div>' : '') + '</section>' +
+    by.map(([t, l]) => '<div class="ais">' + t + '<span class="num">' + l.filter((x) => !['todo', 'ask'].includes(x.s)).length + '/' + l.length + '</span></div>' + l.map((x) => item(o, x)).join('')).join('') + (['new', 'pick', 'ready'].includes(o.status) ? '<button class="btn w" data-cancel style="margin-top:22px;color:var(--red);min-height:48px;font-size:15px">إلغاء الطلب</button>' : '') + '</main>' + (dock ? '<div class="dock"><div>' + dock + '</div></div>' : '');
+}
+/* ---- sheets ---- */
+let S = null;
+function sheet(t, h) { $('#shT').textContent = t; $('#shB').innerHTML = h; $('#ov').classList.add('on'); $('#sh').classList.add('on'); document.body.style.overflow = 'hidden' }
+function closeSh() { S = null; $('#ov').classList.remove('on'); $('#sh').classList.remove('on'); document.body.style.overflow = ''; if (document.activeElement) document.activeElement.blur() }
+const norm = (s) => String(s).toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const find = (s) => { const w = norm(s).split(/\s+/).filter(Boolean); return prods.filter((p) => { const h = norm(p.ar + ' ' + p.en + ' ' + (p.kw || '') + ' ' + p.id); return w.every((x) => h.includes(x)) }) };
+function openW(i) { const x = get(cur).items[i], y = x.s === 'sub' ? x.r : x; S = { k: 'w', i, y, v: '' }; drawW() }
+function drawW() {
+  const y = S.y, n = parseFloat(S.v) || 0, far = n > 0 && (n > y.q * 1.3 || n < y.q * .7), d = n - y.q;
+  sheet('شو الوزن عالميزان؟', '<div class="sm"><img ' + im(y.img) + ' alt=""><div><b>' + esc(y.ar) + '</b><small>' + N(usd(y.p)) + ' للكيلو</small></div><span class="qt num">' + kgT(y.q) + '<small>مطلوب</small></span></div><div class="wg' + (far ? ' bad' : '') + '"><div class="v num">' + (S.v || '0') + ' <small>كيلو</small></div><p>' + (!n ? 'مثلاً 1.12' : far ? 'بعيد عن المطلوب، تأكد قبل ما تكمّل · ' + N(usd(n * y.p)) : 'السعر ' + N(usd(n * y.p)) + (Math.abs(d) >= .005 ? ' · ' + (d > 0 ? 'أكتر' : 'أقل') + ' من المطلوب بـ ' + N(Math.round(Math.abs(d) * 1000)) + ' غ' : ' · متل المطلوب')) + '</p></div><div class="kp">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '.', 0, '⌫'].map((k) => '<button data-k="' + k + '"' + (k === '⌫' ? ' aria-label="امحي"' : '') + '>' + k + '</button>').join('') + '</div><div class="row"><button class="btn w g" data-same>متل المطلوب</button><button class="btn g" data-wok' + (n > 0 && n <= 60 ? '' : ' disabled') + '>تمام</button></div>');
+}
+function openMiss(i) { const x = get(cur).items[i]; S = { k: 'm', i, x, s: '', out: true, p: null }; drawMiss() }
+function sugg() {
+  const x = S.x, w = norm(x.ar).split(' ').filter((z) => z.length > 2), used = new Set(get(cur).items.map((y) => y.id));
+  const L = (S.s ? find(S.s) : prods.filter((p) => p.c === x.c)).filter((p) => p.id !== x.id && !p.out);
+  return S.s ? L.slice(0, 20) : L.map((p) => { const n = norm(p.ar + ' ' + (p.kw || '')); return [p, w.filter((z) => n.includes(z)).length * 3 + (!!p.kg === !!x.kg ? 1 : 0) - Math.min(3, Math.abs(p.p - x.p) / Math.max(x.p, .5) * 2) - (used.has(p.id) ? 1 : 0)] }).sort((a, b) => b[1] - a[1]).map((z) => z[0]).slice(0, 8);
+}
+const plRows = () => { const x = S.x, l = sugg(); return l.map((p) => { const d = p.p - x.p; return '<button class="pr" data-pick="' + p.id + '" style="margin:0"><img ' + im(p.img) + ' alt=""><div><b>' + esc(p.ar) + '</b><small>' + esc(p.kg ? 'بالكيلو' : p.uar) + '</small></div><span class="p num">' + usd(p.p) + '<span class="d ' + (d > .004 ? 'u' : 'k') + '">' + (Math.abs(d) < .005 ? 'نفس السعر' : (d > 0 ? '+' : '−') + usd(Math.abs(d))) + '</span></span></button>' }).join('') || '<p style="text-align:center;color:var(--mute);padding:14px">ما في نتيجة. جرّب كلمة تانية.</p>' };
+function drawMiss() {
+  const x = S.x, p = POL[x.pol] || POL.ask;
+  if (S.p) { const P = S.p, st = P.kg ? .5 : 1, c = S.q * P.p, o = x.p * x.q, d = c - o; return sheet('البديل', '<div class="sm"><img ' + im(x.img) + ' alt="" style="filter:grayscale(1);opacity:.5"><div><small>بدل</small><b>' + esc(x.ar) + '</b></div><span class="num" style="color:var(--mute)">' + usd(o) + '</span></div><div class="sm" style="border:2px solid var(--brand)"><img ' + im(P.img) + ' alt=""><div><small>منعطيه</small><b>' + esc(P.ar) + '</b><small>' + esc(P.kg ? 'بالكيلو' : P.uar) + '</small></div><b class="num" style="font:700 19px var(--hf)">' + usd(c) + '</b></div><div class="row"><div class="g"><b>الكمية</b><p style="color:var(--mute);font-size:14px">' + (Math.abs(d) < .005 ? 'نفس السعر' : 'الفرق ' + N((d > 0 ? '+' : '−') + usd(Math.abs(d)))) + '</p></div><div class="stp num"><button data-q="' + -st + '" aria-label="نقّص">−</button><span>' + S.q + (P.kg ? ' ك' : '') + '</span><button data-q="' + st + '" aria-label="زيد">+</button></div></div><button class="btn" data-subok>' + (x.pol === 'swap' ? 'بدّلو' : 'ابعت للزبون يوافق') + '</button><button class="btn w" data-unpick>اختار غيرو</button>') }
+  sheet('الغرض ناقص', '<div class="sm"><img ' + im(x.img) + ' alt=""><div><b>' + esc(x.ar) + '</b><small>' + N(x.kg ? kgT(x.q) + ' كيلو' : x.q) + ' · ' + N(usd(x.p * x.q)) + '</small></div><span class="tag ' + p[1] + '">' + p[0] + '</span></div><label class="sw"><span>خبّيه من الموقع<small>لحد ما يرجع متوفر</small></span><input type="checkbox" data-outc' + (S.out ? ' checked' : '') + '></label><button class="btn r" data-gone="' + S.i + '">شيلو من الطلب</button><h3 style="font-size:16.5px;margin-top:4px">أو اعرض بديل</h3><input class="inp" id="sq" type="search" placeholder="دوّر على صنف تاني" value="' + esc(S.s) + '" autocomplete="off"><div id="sl" style="display:grid;gap:8px">' + plRows() + '</div>');
+}
+const hideOut = () => { if (S && S.out) { const id = S.x.id; const p = prods.find((z) => z.id === id); if (p) p.out = 1; api('/pset', { id, out: 1 }).catch(() => {}) } };
+/* ---- products ---- */
+function plRow(p) { return '<button class="pr' + (p.out ? ' out' : '') + '" data-p="' + esc(p.id) + '"><img ' + im(p.img) + ' alt="" loading="lazy"><div><b>' + esc(p.ar) + '</b><small>' + esc(p.kg ? 'بالكيلو' : p.uar) + ' · ' + CN[p.c] + '</small></div><span class="p num">' + usd(p.p) + (p.out ? '<span class="d u">خلص</span>' : '') + '</span></button>' }
+const plHTML = () => { const l = qq ? find(qq) : [...prods].sort((a, b) => (b.src === 'scan') - (a.src === 'scan') || b.u - a.u); return l.slice(0, 80).map(plRow).join('') || '<div class="mt"><h2>ما لقينا هالصنف</h2><p>اكبس زر الباركود تحت لتزيدو</p></div>' };
+const plist = () => '<header class="hd"><div><h1>المنتجات<small>' + N(prods.length) + ' صنف · ' + N(prods.filter((p) => p.src === 'scan').length) + ' انضافوا من هون · ' + N(prods.filter((p) => p.out).length) + ' خلصوا</small></h1></div></header><main class="wrap"><input class="inp" id="q" type="search" placeholder="دوّر بالاسم أو رقم الباركود" value="' + esc(qq) + '" autocomplete="off"><div id="pl">' + plHTML() + '</div></main>';
+/* product form: new from the camera, or edit */
+function openP(p, from) { S = { k: 'p', from, d: { id: p.id || '', ar: p.ar || '', p: p.p || '', unit: p.kg ? '' : (p.uar || p.unit || ''), c: p.c || p.cat || 'pan', kg: !!p.kg, img: p.img || '', out: !!p.out }, isNew: !p.src && !p.have, src: p.src, note: p.note, nimg: p.nimg || '' }; drawP() }
+function drawP() {
+  const d = S.d, ph = S.nimg || d.img;
+  sheet(S.isNew ? 'صنف جديد' : 'تعديل الصنف', (S.note ? '<div class="strip" style="background:' + (S.found ? 'var(--mint)' : 'var(--sand)') + ';border-radius:13px;text-align:start">' + S.note + '</div>' : '') + '<div class="ph">' + (ph ? '<img src="' + esc(img(ph)) + '" alt="">' : '<div class="no">' + sv(I.cam, 34, 1.7) + '</div>') + '<div style="display:grid;gap:8px"><label class="btn s w" style="width:100%;cursor:pointer">' + sv(I.cam, 19) + (ph ? 'غيّر الصورة' : 'صوّر الصنف') + '<input type="file" accept="image/*" capture="environment" id="pf" hidden></label>' + (d.id && /^\d+$/.test(d.id) ? '<small class="num" style="color:var(--mute);text-align:center">' + esc(d.id) + '</small>' : '') + '</div></div><div><label class="l" for="p-ar">الاسم</label><input class="inp" id="p-ar" value="' + esc(d.ar) + '" maxlength="80" placeholder="مثلاً: لبنة تعنايل" autocomplete="off"></div><div class="row" style="align-items:end"><div class="g"><label class="l" for="p-p">السعر بالدولار</label><input class="inp num" id="p-p" value="' + esc(d.p) + '" inputmode="decimal" placeholder="0.00" style="font:700 21px var(--hf);direction:ltr;text-align:center"></div><div class="g"' + (d.kg ? ' hidden' : '') + ' id="uw"><label class="l" for="p-u">الحجم أو العبوة</label><input class="inp" id="p-u" value="' + esc(d.unit) + '" maxlength="24" placeholder="500 غ" autocomplete="off"></div></div><label class="sw"><span>بينباع بالكيلو</span><input type="checkbox" data-kg' + (d.kg ? ' checked' : '') + '></label>' + (S.isNew ? '' : '<label class="sw"><span>خلص من المحل<small>ما حدا بيقدر يطلبو</small></span><input type="checkbox" data-pout' + (d.out ? ' checked' : '') + '></label>') + '<div><label class="l">القسم</label><div class="ch">' + CATS.map(([k, t]) => '<button data-c="' + k + '" class="' + (d.c === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div></div><button class="btn" data-psave>' + (S.isNew ? 'نزّلو عالموقع' : 'احفظ التعديل') + '</button>' + (!S.isNew && S.src === 'scan' && !/^[a-z]{2,4}\d?$/.test(d.id) ? '<button class="btn w" data-pdel style="color:var(--red);min-height:46px">امحي الصنف</button>' : ''));
+  const o = $('.ch .on'); if (o) { const c = o.parentNode, a = o.getBoundingClientRect(), z = c.getBoundingClientRect(); c.scrollLeft += a.left + a.width / 2 - z.left - z.width / 2 }
+  if (!S.shown) { S.shown = 1; $('#shB').scrollTop = 0 }
+}
+const readP = () => { if (!S || S.k !== 'p') return; S.d.ar = $('#p-ar').value; S.d.p = $('#p-p').value; if ($('#p-u')) S.d.unit = $('#p-u').value };
+async function saveP(b) {
+  readP(); const d = S.d, pr = parseFloat(String(d.p).replace(',', '.').replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace('٫', '.')); if (!d.ar.trim()) { $('#p-ar').focus(); return toast('اكتب اسم الصنف') } if (!(pr > 0)) { $('#p-p').focus(); return toast('اكتب السعر') }
+  b.disabled = true; b.textContent = 'عم ينحفظ…'; const me = S;
+  try { const j = await api('/product', { id: d.id || undefined, ar: d.ar, p: pr, unit: d.kg ? '' : d.unit, c: d.c, kg: d.kg, img: S.nimg || undefined }); if (!j.ok) throw 0; if (!me.isNew && d.out) { await api('/pset', { id: j.product.id, out: 1 }); j.product.out = 1 }
+    const i = prods.findIndex((x) => x.id === j.product.id); if (i >= 0) prods.splice(i, 1); prods.unshift(j.product); prev = ''; snd([880, 1318]); buzz(60); const cont = me.from === 'cam'; closeSh(); toast(me.isNew ? 'صار عالموقع ✓' : 'انحفظ ✓'); if (cont) { cnt++; openCam() } else draw() }
+  catch (e) { b.disabled = false; b.textContent = 'جرّب مرة تانية'; toast('ما انحفظ، تأكد من الإنترنت') }
+}
+async function shrink(f) { const im = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = URL.createObjectURL(f) })); const s = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = 560; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 560, 560); return c.toDataURL('image/jpeg', .82) }
+/* ---- barcode camera ---- */
+let stream = null, camOn = false, cnt = 0, det = null;
+const okCode = (c) => { if (!/^\d{8}$|^\d{12,13}$/.test(c)) return false; const d = [...c].map(Number), k = d.pop(); return (10 - d.reverse().reduce((s, x, i) => s + x * (i % 2 ? 1 : 3), 0) % 10) % 10 === k };
+async function openCam() {
+  $('#cam').hidden = false; $('#cam').innerHTML = '<video id="vd" playsinline muted autoplay></video><div class="fr" id="fr"></div><div class="t"><button class="ic" data-camx aria-label="سكّر">' + sv(I.x) + '</button><h2>صوّر الباركود' + (cnt ? '<br><small style="font:500 14px sans-serif;opacity:.85">' + N(cnt) + ' انضافوا بهالجولة</small>' : '') + '</h2><button class="ic" data-torch aria-label="ضو" hidden id="tr">' + sv(I.bolt) + '</button></div><div class="bt"><p id="cs">حط الباركود جوّا الإطار</p><button class="btn w" data-type>اكتب الرقم</button><button class="btn w" data-nocode>صنف بلا باركود</button></div>';
+  camOn = true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); if (!camOn) return closeCam();
+    const v = $('#vd'); v.srcObject = stream; await v.play(); const tk = stream.getVideoTracks()[0]; try { const cp = tk.getCapabilities ? tk.getCapabilities() : {}; if (cp.torch) $('#tr').hidden = false; if (cp.focusMode && cp.focusMode.includes('continuous')) await tk.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }) } catch (e) {}
+    det = det || await mkDet(); loop(v);
+  } catch (e) { if ($('#cs')) $('#cs').innerHTML = e && e.name === 'NotAllowedError' ? 'الكاميرا مسكّرة. اسمحلها من إعدادات المتصفح، أو اكتب الرقم.' : 'ما قدرنا نفتح الكاميرا. اكتب الرقم بدالها.' }
+}
+async function mkDet() {
+  try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('ean_13')) { const d = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] }); return async (c) => ((await d.detect(c))[0] || {}).rawValue } } catch (e) {}
+  if (!window.ZXing) await new Promise((r, j) => { const s = document.createElement('script'); s.src = 'zxing.min.js'; s.onload = r; s.onerror = j; document.head.append(s) });
+  const Z = window.ZXing, h = new Map([[Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A]], [Z.DecodeHintType.TRY_HARDER, true]]), rd = new Z.MultiFormatReader(); rd.setHints(h);
+  let tn = 0; return async (c) => { try { const g = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, l = new Uint8ClampedArray(c.width * c.height); for (let i = 0, k = 0; k < l.length; i += 4, k++) l[k] = (g[i] * 77 + g[i + 1] * 150 + g[i + 2] * 29) >> 8; return rd.decode(new Z.BinaryBitmap(new Z[tn++ % 2 ? 'GlobalHistogramBinarizer' : 'HybridBinarizer'](new Z.RGBLuminanceSource(l, c.width, c.height)))).getText() } catch (e) { return '' } };
+}
+async function loop(v) {
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+  while (camOn && v.isConnected) {
+    if (v.videoWidth) { const W = v.videoWidth, H = v.videoHeight, sc = Math.max(innerWidth / W, innerHeight / H), fw = Math.min(W, Math.min(innerWidth, 620) / sc), fh = Math.min(H, 230 / sc), cx = W / 2, cy = Math.max(fh / 2, Math.min(H - fh / 2, H / 2 - innerHeight * .08 / sc)); c.width = Math.min(1100, Math.max(fw, 800)); c.height = c.width * fh / fw; g.drawImage(v, cx - fw / 2, cy - fh / 2, fw, fh, 0, 0, c.width, c.height);
+      const code = await det(c).catch(() => ''); if (camOn && code && okCode(code)) { $('#fr').classList.add('hit'); snd([1568], .09); buzz(70); return got(code) } }
+    await new Promise((r) => setTimeout(r, 90));
+  }
+}
+function closeCam() { camOn = false; if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; $('#cam').hidden = true; $('#cam').innerHTML = '' }
+async function got(code) {
+  if ($('#cs')) $('#cs').textContent = 'لقيناه، عم ندوّر على اسمو…'; let j = {}; try { j = await api('/lookup?code=' + code) } catch (e) {} if (!pin) return; closeCam();
+  if (j.have) { openP({ ...j.have, have: 1, src: 'scan', note: 'هالصنف موجود عالموقع. فيك تعدّل سعرو.' }, 'cam'); S.found = 1; drawP(); return }
+  const nm = String(j.ar || '').replace(/\s+[A-Z][^\u0600-\u06ff]*\b(SERVICES|S\.?A\.?|SAL|SARL|NV|LTD|LLC|INC|GMBH|CO)\b[^\u0600-\u06ff]*$/i, '').trim();
+  openP({ id: code, ar: nm, unit: String(j.unit || '').replace(/(\d)\s*(ml|cl|kg|g|l)\b/gi, (m, a, u) => a + ' ' + { ml: 'مل', cl: 'سل', kg: 'كغ', g: 'غ', l: 'ليتر' }[u.toLowerCase()]), c: j.cat || 'pan', nimg: j.img || '', note: j.found ? 'تعرّفنا عليه. راجع الاسم واكتب السعر.' : 'مش معروف بالقاعدة العالمية. اكتب اسمو وصوّرو مرة وحدة بس.' }, 'cam'); S.found = j.found; drawP(); setTimeout(() => { const e = $(j.found ? '#p-p' : '#p-ar'); e && e.focus() }, 320);
+}
+function typeCode() { closeCam(); S = { k: 'c' }; sheet('رقم الباركود', '<input class="inp num" id="tc" inputmode="numeric" maxlength="14" placeholder="5281000000000" style="font:700 22px var(--hf);text-align:center;direction:ltr;height:62px" aria-label="رقم الباركود"><button class="btn" data-tcok>دوّر</button>'); setTimeout(() => $('#tc').focus(), 300) }
+/* ---- events ---- */
+let sure = 0;
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'ov') return closeSh(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset, h = (k) => k in d;
+  if (h('close')) return closeSh(); if (h('logout')) return logout();
+  if (d.v) { view = d.v; draw(); scrollTo(0, 0); if (view === 'prods') pullP(); return } if (d.o) { cur = +d.o; view = 'order'; draw(); scrollTo(0, 0); history.pushState({ o: 1 }, ''); return }
+  if (h('scan')) { cnt = 0; return openCam() } if (h('camx')) { closeCam(); view = cnt ? 'prods' : view; return draw() } if (h('type')) return typeCode(); if (h('nocode')) { closeCam(); return openP({ c: 'veg' }, 'cam') }
+  if (h('torch')) { const t = stream.getVideoTracks()[0], v = !b.on; b.on = v; b.style.background = v ? '#F3B53A' : ''; return t.applyConstraints({ advanced: [{ torch: v }] }).catch(() => {}) }
+  if (h('tcok')) { const c = $('#tc').value.replace(/\D/g, ''); if (!okCode(c)) return toast('الرقم ناقص أو في غلط، راجعو'); b.disabled = true; b.textContent = 'عم ندوّر…'; return got(c) }
+  if (h('ok')) { snd([1047], .06, .08); buzz(25); return act(cur, 'ok', { i: +d.ok }) } if (h('undo')) return act(cur, 'undo', { i: +d.undo }); if (h('w')) return openW(+d.w); if (h('miss')) { if (!prods.length) pullP(); return openMiss(+d.miss) }
+  if (h('gone')) { if (S && S.k === 'm') hideOut(); closeSh(); return act(cur, 'gone', { i: +d.gone }) } if (h('agree')) return act(cur, 'agree', { i: +d.agree });
+  if (d.a) { if (d.a === 'ready') snd([784, 1047, 1318]); const n = cur; act(n, d.a); if (d.a === 'done' || d.a === 'out') { view = 'board'; draw(); scrollTo(0, 0); toast(d.a === 'out' ? 'طلع الطلب، والزبون عرف' : 'خلص الطلب ✓') } return }
+  if (h('cancel')) { if (!sure) { sure = 1; b.textContent = 'أكيد؟ اكبس مرة تانية للإلغاء'; setTimeout(() => { sure = 0; b.isConnected && (b.textContent = 'إلغاء الطلب') }, 4000); return } sure = 0; act(cur, 'cancel'); view = 'board'; return draw() }
+  if (d.k !== undefined && S && S.k === 'w') { let v = S.v; if (d.k === '⌫') v = v.slice(0, -1); else if (d.k === '.') v = v.includes('.') ? v : (v || '0') + '.'; else if (!/\.\d{3}$/.test(v) && v.replace('.', '').length < 5) v = v === '0' ? d.k : v + d.k; S.v = v; return drawW() }
+  if (h('same')) { const w = S.y.q, i = S.i; closeSh(); return act(cur, 'weight', { i, w }) } if (h('wok')) { const w = parseFloat(S.v), i = S.i; closeSh(); snd([1047], .06, .08); return act(cur, 'weight', { i, w }) }
+  if (d.pick) { S.p = prods.find((p) => p.id === d.pick); S.q = S.p.kg ? (S.x.kg ? S.x.q : 1) : S.x.kg ? 1 : S.x.q; $('#shB').scrollTop = 0; return drawMiss() } if (h('unpick')) { S.p = null; return drawMiss() } if (h('q')) { S.q = Math.max(S.p.kg ? .5 : 1, Math.min(50, S.q + +d.q)); return drawMiss() }
+  if (h('subok')) { const { i, p, q, x } = S; hideOut(); closeSh(); toast(x.pol === 'swap' ? 'تبدّل ✓' : 'انبعت للزبون، كمّل غير أغراض'); return act(cur, 'sub', { i, q, pr: { id: p.id, c: p.c, ar: p.ar, en: p.en, uar: p.uar, uen: p.uen, p: p.p, kg: p.kg ? 1 : 0, img: p.img } }) }
+  if (d.p) return openP(prods.find((p) => p.id === d.p), 'list'); if (d.c) { readP(); S.d.c = d.c; $$('.ch button').forEach((z) => z.classList.toggle('on', z === b)); return } if (h('psave')) return saveP(b);
+  if (h('pdel')) { if (!sure) { sure = 1; b.textContent = 'أكيد؟ اكبس مرة تانية'; setTimeout(() => { sure = 0 }, 4000); return } sure = 0; const id = S.d.id; prods = prods.filter((p) => p.id !== id); closeSh(); draw(); api('/pdel', { id }).then(() => toast('انمحى الصنف')) }
+});
+document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'q') { qq = t.value; $('#pl').innerHTML = plHTML() } if (t.id === 'sq') { S.s = t.value; $('#sl').innerHTML = plRows() } });
+document.addEventListener('change', async (e) => { const t = e.target; if ('outc' in t.dataset) S.out = t.checked; if ('kg' in t.dataset) { S.d.kg = t.checked; $('#uw').hidden = t.checked } if ('pout' in t.dataset) S.d.out = t.checked; if (t.id === 'pf' && t.files[0]) { readP(); try { S.nimg = await shrink(t.files[0]); drawP() } catch (x) { toast('ما قدرنا نقرأ الصورة') } } });
+document.addEventListener('submit', async (e) => { e.preventDefault(); const v = $('#pin').value.trim(), b = $('#lf button'); if (!v) return; snd([660], .05, .05); b.disabled = true; b.textContent = 'لحظة…'; try { const r = await fetch(API + '/login', { method: 'POST', headers: { Authorization: 'Bearer ' + v }, body: '{}' }); if (!r.ok) throw r.status; pin = v; try { localStorage.setItem('mp_pin', v) } catch (x) {} draw(); start() } catch (x) { b.disabled = false; b.textContent = 'دخول'; $('#le').textContent = x === 401 ? 'الرمز غلط' : x === 429 ? 'محاولات كتيرة، جرّب بعد ربع ساعة' : 'ما في إنترنت، جرّب مرة تانية'; $('#pin').value = ''; $('#pin').focus() } });
+addEventListener('popstate', () => { if (view === 'order') { closeSh(); view = 'board'; draw() } }); addEventListener('beforeunload', (e) => { if (queue.length) e.preventDefault() });
+/* keep the screen awake while picking */
+let wl = null; const wake = async () => { try { if (pin && !document.hidden && 'wakeLock' in navigator) wl = await navigator.wakeLock.request('screen') } catch (e) {} };
+function start() { pull(); pullP(); wake() }
+draw(); if (pin) start(); setInterval(pull, 4000); setInterval(ticks, 15000); setInterval(pullP, 45000); document.addEventListener('visibilitychange', () => { if (!document.hidden && pin) start(); else if (document.hidden && camOn) closeCam() });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(() => {});
+</script>
+</body>
+</html>

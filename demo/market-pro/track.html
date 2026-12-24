@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلبي | خيرات ماركت</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14512F">
+<link rel="icon" href="../khayrat/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../khayrat/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg: #F5F3EC; --card: #fff; --ink: #16211A; --mute: #5D6861; --line: #E4E0D5; --brand: #1E6B45; --brand-2: #14512F; --mint: #E5F1E9; --red: #C93A20; --sun: #F3B53A; --sun-soft: #FDF3DC; --hf: 'Readex Pro', system-ui, sans-serif }
+* { box-sizing: border-box } [hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 'IBM Plex Sans Arabic', system-ui, sans-serif; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) }
+h1, h2, h3, p { margin: 0 } h1, h2, h3 { font-family: var(--hf); line-height: 1.3 } img { display: block }
+button, a { font: inherit; color: inherit; text-decoration: none; cursor: pointer; border: 0; background: none }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 10px }
+.num { font-variant-numeric: tabular-nums; unicode-bidi: isolate }
+.top { background: var(--brand-2); color: #fff; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 74px }
+.top > div, main { max-width: 620px; margin: 0 auto }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.bar a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 600; font-size: 14px; opacity: .92 }
+.bar span { font-size: 13.5px; background: rgba(255,255,255,.14); border-radius: 99px; padding: 5px 13px; font-weight: 600 }
+.top h1 { font-size: 27px; margin-top: 12px } .top p { opacity: .88; margin-top: 3px }
+main { padding: 0 16px; margin-top: -54px; display: grid; gap: 14px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: 0 12px 30px -22px rgba(20,60,35,.5) }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; position: relative }
+.steps div { position: relative; font-size: 12.5px; font-weight: 600; color: var(--mute); display: grid; justify-items: center; gap: 6px }
+.steps i { width: 34px; height: 34px; border-radius: 50%; background: #ECE8DC; display: grid; place-items: center; color: #8B8F86; position: relative; z-index: 1; transition: .4s }
+.steps div::before { content: ""; position: absolute; top: 15px; inset-inline-start: -50%; width: 100%; height: 4px; background: #ECE8DC; transition: .4s } .steps div:first-child::before { display: none }
+.steps .on { color: var(--ink) } .steps .on i { background: var(--brand); color: #fff } .steps .on::before { background: var(--brand) }
+.steps .cur i { box-shadow: 0 0 0 6px var(--mint) }
+.pg { margin-top: 16px; display: grid; gap: 7px; font-size: 13.5px; color: var(--mute) } .pg b { color: var(--ink) }
+.pg span { height: 8px; border-radius: 9px; background: #ECE8DC; overflow: hidden } .pg span i { display: block; height: 100%; background: var(--brand); border-radius: 9px; transition: width .5s }
+/* decision */
+.ask { border: 2px solid var(--sun); background: linear-gradient(180deg, var(--sun-soft), #fff 55%) }
+.ask h2 { font-size: 18px } .ask > p { font-size: 14px; color: #6A5620; margin-top: 2px }
+.sw { display: grid; grid-template-columns: 1fr 26px 1fr; gap: 6px; align-items: center; margin: 14px 0 }
+.sw > div { text-align: center; font-size: 14px; font-weight: 600; line-height: 1.35; align-self: start } .sw img { width: 100%; max-width: 128px; aspect-ratio: 1; object-fit: cover; border-radius: 16px; margin: 0 auto 8px; background: var(--mint) }
+.sw .o img { filter: grayscale(1); opacity: .5 } .sw .o { color: var(--mute) } .sw .o span { text-decoration: line-through }
+.sw small { display: block; font-weight: 500; font-size: 13px; color: var(--mute) } .sw .pr { font-family: var(--hf); font-size: 17px; color: var(--brand-2); display: block; margin-top: 2px } .sw .o .pr { color: var(--mute); font-size: 14px }
+.diff { text-align: center; font-size: 13.5px; font-weight: 600; background: #fff; border-radius: 12px; padding: 7px; margin-bottom: 12px; border: 1px solid #F0E0B4 }
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px }
+.btn { min-height: 52px; border-radius: 16px; font-weight: 700; font-size: 16px; background: var(--brand); color: #fff; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100% } .btn:disabled { opacity: .5 }
+.btn.sec { background: #fff; color: var(--ink); border: 1.5px solid var(--line) } .btn.sm { min-height: 46px; font-size: 14.5px; border-radius: 14px }
+/* items */
+.it { display: grid; grid-template-columns: 50px 1fr auto; gap: 11px; align-items: center; padding: 10px 0; border-top: 1px solid #F0EDE4 } .it:first-of-type { border: 0 }
+.it .im { position: relative } .it img { width: 50px; height: 50px; border-radius: 13px; object-fit: cover; background: var(--mint) }
+.it .im em { position: absolute; bottom: -4px; inset-inline-end: -4px; width: 21px; height: 21px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; border: 2px solid #fff }
+.it b { font-weight: 600; font-size: 14.5px; line-height: 1.35; display: block } .it small { color: var(--mute); font-size: 13px; display: block } .it small.w { color: var(--brand-2); font-weight: 600 }
+.it.gone b, .it.gone .p { text-decoration: line-through; color: var(--mute) } .it.gone img { filter: grayscale(1); opacity: .5 } .it.gone em { background: #8B8F86 }
+.it .p { font-family: var(--hf); font-weight: 600; font-size: 14.5px }
+h3 { font-size: 16.5px; margin-bottom: 6px }
+.tot { display: grid; gap: 7px; font-size: 14.5px } .tot div { display: flex; justify-content: space-between; gap: 12px } .tot .big { font: 700 21px/1.3 var(--hf); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 3px }
+.tot .chg { background: var(--mint); color: var(--brand-2); border-radius: 12px; padding: 8px 12px; font-size: 13.5px; font-weight: 600 }
+.bell { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center } .bell p { font-size: 13.5px; color: var(--mute) } .bell .btn { width: auto }
+.mt { text-align: center; padding: 40px 20px } .mt p { color: var(--mute); margin: 6px 0 18px }
+.off { background: var(--ink); color: #fff; text-align: center; font-size: 13.5px; padding: 8px; position: sticky; top: 0; z-index: 5 }
+.demo { text-align: center; color: var(--mute); font-size: 13px }
+@keyframes pop { from { transform: scale(.94); opacity: 0 } } .ask { animation: pop .35s cubic-bezier(.2,1.3,.4,1) }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+img[src*="workers.dev/img/"] { object-fit: contain !important; background: #fff }
+</style>
+</head>
+<body>
+<div class="off" id="off" hidden></div>
+<header class="top"><div>
+  <div class="bar"><a href="./" id="back"></a><span class="num" id="no"></span></div>
+  <h1 id="h" aria-live="polite">…</h1><p id="s"></p>
+</div></header>
+<main id="m"></main>
+<script>
+const API = 'https://market-pro-demo-api.nafetha-web.workers.dev', K = location.hash.slice(1).replace(/[^a-z0-9]/g, ''), $ = (s) => document.querySelector(s);
+let lang = 'ar'; try { lang = localStorage.getItem('mp_lang') || 'ar' } catch (e) {}
+const L = (a, e) => lang === 'ar' ? a : e, usd = (n) => '$' + Number(n).toFixed(2), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nm = (x) => esc(L(x.ar, x.en)), img = (u) => !u ? '../khayrat/img/icon-192.png' : u.startsWith('/img/') ? API + u : '../khayrat/' + u;
+const kg = (n) => '<span class="num">' + (+Number(n).toFixed(3)) + '</span> ' + L('كغ', 'kg');
+const svg = (d, s = 18) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const I = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', bag: '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', bike: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>', home: '<path d="M4 11l8-7 8 7v9H4z"/>', sw: '<path d="M4 8h14l-4-4M20 16H6l4 4"/>', back: '<path d="M9 5l7 7-7 7"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>' };
+document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+$('#back').innerHTML = (lang === 'ar' ? svg(I.back) : svg('<path d="M15 5l-7 7 7 7"/>')) + L('رجوع للمحل', 'Back to shop');
+const H = { new: [L('وصلنا طلبك', 'We got your order'), L('رح نبلّش نجهّزو بعد لحظات', 'We will start on it in a moment')], pick: [L('عم نجهّز أغراضك', 'Picking your items'), L('كل غرض منشطبو قدامك', 'You see each item as we pick it')], ready: [L('طلبك جاهز', 'Your order is ready'), L('ناطر الدليفري يطلع فيه', 'Waiting for the driver')], out: [L('طلبك بالطريق', 'On the way'), L('خلّي تلفونك حدّك', 'Keep your phone close')], done: [L('وصل طلبك', 'Delivered'), L('صحتين وعافية!', 'Enjoy!')], cancel: [L('انلغى الطلب', 'Order cancelled'), L('ما انحسب عليك شي', 'You were not charged')] };
+let o = null, last = '', busy = false, off = 0, asked = new Set();
+function row(x) {
+  const r = (x.s === 'sub') && x.r, y = r || x, w = r ? r.w : x.w, q = y.q, amt = x.s === 'gone' ? 0 : y.p * (w || q), done = x.s === 'ok' || x.s === 'sub';
+  const qty = y.kg ? (w ? kg(w) : kg(q)) : '<span class="num">' + q + '</span> × ' + esc(L(y.uar, y.uen));
+  let sub = '<small>' + qty + '</small>';
+  if (x.s === 'gone') sub = '<small>' + L('مش متوفّر، انشال من الحساب', 'Unavailable, not charged') + '</small>';
+  else if (x.s === 'ask') sub = '<small class="w">' + L('ناطرين موافقتك', 'Waiting for your OK') + '</small>';
+  else if (r) sub += '<small class="w">' + L('بدل: ', 'Instead of: ') + nm(x) + '</small>';
+  else if (y.kg && w && Math.abs(w - q) >= .01) sub = '<small class="w">' + L('طلبت ', 'Ordered ') + kg(q) + L('، الوزن الحقيقي ', ', actual ') + kg(w) + '</small>';
+  return '<div class="it ' + x.s + '"><div class="im"><img src="' + img(y.img) + '" alt="" width="50" height="50">' + (done ? '<em>' + svg(I.ok, 12) + '</em>' : x.s === 'gone' ? '<em>' + svg(I.x, 11) + '</em>' : '') + '</div><div><b>' + nm(y) + '</b>' + sub + '</div><span class="p num">' + usd(x.s === 'gone' ? x.p * x.q : amt) + '</span></div>';
+}
+function ask(x) {
+  const r = x.r, a = x.p * x.q, b = r.p * (r.w || r.q), d = b - a, u = (y) => y.kg ? kg(y.q) : '<span class="num">' + y.q + '</span> × ' + esc(L(y.uar, y.uen));
+  return '<section class="card ask"><h2>' + L('هالغرض خلص. بيمشي الحال هيدا بدالو؟', 'This item ran out. Is this OK instead?') + '</h2><p>' + L('الموظف ناطر جوابك ليكمّل', 'Our staff is waiting for your answer') + '</p><div class="sw"><div class="o"><img src="' + img(x.img) + '" alt=""><span>' + nm(x) + '</span><small>' + u(x) + '</small><span class="pr num">' + usd(a) + '</span></div>' + svg(lang === 'ar' ? '<path d="M19 12H5M11 6l-6 6 6 6"/>' : '<path d="M5 12h14M13 6l6 6-6 6"/>', 24) + '<div><img src="' + img(r.img) + '" alt=""><span>' + nm(r) + '</span><small>' + u(r) + '</small><span class="pr num">' + usd(b) + '</span></div></div><div class="diff">' + (Math.abs(d) < .005 ? L('نفس السعر', 'Same price') : d > 0 ? L('أغلى بـ ', 'Costs ') + '<span class="num">' + usd(d) + '</span>' + L('', ' more') : L('أرخص بـ ', 'Costs ') + '<span class="num">' + usd(-d) + '</span>' + L('', ' less')) + '</div><div class="two"><button class="btn" data-y="' + x.i + '">' + svg(I.ok) + L('موافق', 'Accept') + '</button><button class="btn sec" data-x="' + x.i + '">' + L('لا، شيلوه', 'No, remove') + '</button></div></section>';
+}
+const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Notification.permission !== 'denied';
+function draw() {
+  const st = o.status, asks = o.items.filter((x) => x.s === 'ask'), live = ['new', 'pick', 'ready', 'out'].includes(st), done = o.items.filter((x) => ['ok', 'sub', 'gone'].includes(x.s)).length, N = o.items.length;
+  $('#no').textContent = L('طلب رقم ', 'Order ') + o.n; $('#h').textContent = asks.length ? L('بدنا رأيك بسرعة', 'We need a quick answer') : H[st][0]; $('#s').textContent = asks.length ? '' : H[st][1]; document.title = (asks.length ? '(!) ' : '') + H[st][0] + ' | ' + L('خيرات ماركت', 'Khayrat Market');
+  const ix = { new: 0, pick: 1, ready: 2, out: 2, done: 3 }[st], S = [[I.bag, L('وصلنا', 'Received')], [I.list, L('عم يتجهّز', 'Picking')], [I.bike, st === 'out' ? L('بالطريق', 'On the way') : L('جاهز', 'Ready')], [I.home, L('وصل', 'Delivered')]];
+  const d = Math.round((o.t.total - o.was) * 100) / 100, fin = ['ready', 'out', 'done'].includes(st);
+  $('#m').innerHTML = asks.map(ask).join('') +
+    (st === 'cancel' ? '' : '<section class="card"><div class="steps">' + S.map((x, i) => '<div class="' + (i <= ix ? 'on' : '') + (i === ix ? ' cur' : '') + '"><i>' + svg(x[0]) + '</i>' + x[1] + '</div>').join('') + '</div>' + (st === 'pick' ? '<div class="pg"><div><b class="num">' + done + '</b> ' + L('من', 'of') + ' <b class="num">' + N + '</b> ' + L('أصناف جهزت', 'items ready') + '</div><span><i style="width:' + done / N * 100 + '%"></i></span></div>' : '') + '</section>') +
+    (live && canPush() && !o.notif ? '<section class="card bell"><div><h3 style="margin:0">' + L('بدك ننبّهك؟', 'Want a heads-up?') + '</h3><p>' + L('منبعتلك إشعار إذا في غرض ناقص أو طلع طلبك', 'We notify you if an item is missing or your order leaves') + '</p></div><button class="btn sm" data-bell>' + svg(I.bell) + L('نبّهني', 'Notify me') + '</button></section>' : '') +
+    '<section class="card"><h3>' + L('أغراضك', 'Your items') + '</h3>' + o.items.map(row).join('') + '</section>' +
+    '<section class="card tot num"><div><span>' + L('المجموع', 'Subtotal') + '</span><span>' + usd(o.t.sub) + '</span></div><div><span>' + L('التوصيل', 'Delivery') + ' · ' + esc(L(o.area, o.areaEn)) + '</span><span>' + (o.fee ? usd(o.fee) : L('مجاني', 'Free')) + '</span></div>' + (Math.abs(d) >= .01 && st !== 'cancel' ? '<div class="chg"><span>' + (d < 0 ? L('أقل من تقدير الطلب بـ ', 'Less than the estimate by ') : L('أكتر من تقدير الطلب بـ ', 'More than the estimate by ')) + usd(Math.abs(d)) + '</span><span>' + L('كان ', 'was ') + usd(o.was) + '</span></div>' : '') + '<div class="big"><span>' + (fin ? L('المجموع النهائي', 'Final total') : L('المجموع لهلّق', 'Total so far')) + '</span><span>' + usd(o.t.total) + '</span></div><div style="color:var(--mute);font-size:13.5px"><span>' + (o.pay === 'whish' ? L('الدفع عبر Whish عند التوصيل', 'Pay with Whish on delivery') : L('الدفع كاش عند التوصيل', 'Pay cash on delivery')) + '</span><span>' + esc(o.slot) + '</span></div></section>' +
+    (st === 'new' ? '<button class="btn sec sm" data-cancel>' + L('ألغي الطلب', 'Cancel order') + '</button>' : '') + (st === 'done' || st === 'cancel' ? '<a class="btn" href="./">' + L('اطلب من جديد', 'Order again') + '</a>' : '') +
+    '<p class="demo">' + L('نموذج تجريبي من تصميم نافذة، ما في طلب حقيقي.', 'A demo by Nafetha. No real order is placed.') + '</p>';
+}
+function beep() { try { const c = new AudioContext(), g = c.createGain(); g.connect(c.destination); [660, 880].forEach((f, i) => { const s = c.createOscillator(); s.frequency.value = f; s.connect(g); g.gain.value = .12; s.start(c.currentTime + i * .16); s.stop(c.currentTime + i * .16 + .13) }) } catch (e) {} if (navigator.vibrate) navigator.vibrate([120, 60, 120]) }
+function set(n) { const k = n.v + ':' + n.notif; if (o && n.v < o.v) return; o = n; if (k !== last) { last = k; draw(); const f = n.items.filter((x) => x.s === 'ask' && !asked.has(x.i + ':' + x.at)); if (f.length) { f.forEach((x) => asked.add(x.i + ':' + x.at)); beep(); scrollTo({ top: 0, behavior: 'smooth' }) } } }
+async function pull() {
+  if (busy || document.hidden) return;
+  try { const r = await fetch(API + '/track?k=' + K, { cache: 'no-store' }), j = await r.json(); off = 0; $('#off').hidden = true; if (j.ok) set(j.order); else if (r.status === 404) none() } catch (e) { if (++off > 1) { $('#off').hidden = false; $('#off').textContent = L('الإنترنت مقطوع، منرجع نحدّث لحالنا', 'You are offline, we will update automatically') } }
+}
+function none() { clearInterval(tm); $('#h').textContent = L('ما لقينا هالطلب', 'Order not found'); $('#s').textContent = ''; $('#m').innerHTML = '<section class="card mt"><h2>' + L('الرابط قديم أو ناقص', 'The link is old or incomplete') + '</h2><p>' + L('الطلبات التجريبية بتنمحى بعد 3 أيام', 'Demo orders are deleted after 3 days') + '</p><a class="btn" href="./">' + L('رجوع للمحل', 'Back to shop') + '</a></section>' }
+async function post(p, b) { const r = await fetch(API + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: K, ...b }) }); return r.json() }
+const u8 = (b) => Uint8Array.from(atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+let sure = 0;
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || busy) return;
+  if ('bell' in b.dataset) { b.disabled = true; try { if (await Notification.requestPermission() !== 'granted') throw 0; const g = await navigator.serviceWorker.ready, key = (await (await fetch(API + '/vapid')).json()).key, s = (await g.pushManager.getSubscription()) || await g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) }); await post('/watch', { ep: s.endpoint }); o.notif = true; last = ''; draw() } catch (x) { b.textContent = L('ما زبط', 'Not available') } return }
+  if ('cancel' in b.dataset && !sure) { sure = 1; b.textContent = L('أكيد؟ اكبس مرة تانية', 'Sure? Tap again'); setTimeout(() => { sure = 0; if (o.status === 'new') draw() }, 4000); return }
+  const y = b.dataset.y, x = b.dataset.x; if (y === undefined && x === undefined && !('cancel' in b.dataset)) return;
+  busy = true; document.querySelectorAll('.ask button').forEach((z) => z.disabled = true);
+  try { const j = 'cancel' in b.dataset ? await post('/reply', { a: 'cancel' }) : await post('/reply', { i: +(y ?? x), yes: y !== undefined }); if (j.order) { last = ''; o = null; set(j.order) } } catch (z) { draw() } busy = false; pull();
+});
+const tm = setInterval(pull, 4000); document.addEventListener('visibilitychange', pull); addEventListener('hashchange', () => location.reload());
+K ? pull() : none();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
