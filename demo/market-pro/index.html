@@ -328,6 +328,9 @@ main { min-width: 0; padding-top: 16px; display: flex; flex-direction: column; g
 img[src*="workers.dev/img/"] { object-fit: contain !important; background: #fff }
 .appc .get { min-height: 44px; min-width: 74px; transition: background .2s } .appc .get.wait { background: rgba(255,255,255,.2); color: #fff; display: inline-flex; align-items: center; gap: 7px } .appc .get.wait::before { content: ""; width: 15px; height: 15px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; animation: gsp .8s linear infinite } @keyframes gsp { to { transform: rotate(1turn) } }
 .appc .get.rdy { background: #F3B53A; color: #14281C; animation: grd 1.1s ease-in-out infinite alternate } @keyframes grd { to { box-shadow: 0 0 0 7px rgba(243,181,58,.28) } }
+.inst[hidden] { display: none !important } .how.inst { background: var(--brand) !important; color: #fff !important; border-color: var(--brand) !important }
+.how.inst svg { color: #fff !important; stroke: #fff }
+@media (max-width: 480px) { .appc { flex-wrap: wrap } .appc div { flex: 1 1 0 } .appc .no { order: 2; width: 44px; height: 44px; margin: -6px } .appc .get { order: 3; flex: 1 0 100%; justify-content: center; font-size: 15.5px } }
 </style>
 </head>
 <body>
@@ -500,7 +503,7 @@ function renderStatic() {
   $('#langBtn').textContent = lang === 'ar' ? 'EN' : 'ع';
   $('#curBtn').textContent = cur === 'usd' ? '$' : L('ل.ل', 'LBP');
   const ic = ['<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>', '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', '<path d="M11 20A7 7 0 0 1 4 13c0-5 7-11 7-11s7 6 7 11a7 7 0 0 1-7 7z"/>', '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'];
-  $('#trust').innerHTML = '<button type="button" class="how" data-intro><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>' + t('howTo') + '</button>' + T.trust.map((x, i) => '<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">' + ic[i] + '</svg>' + x[lang === 'ar' ? 0 : 1] + '</span>').join('');
+  $('#trust').innerHTML = '<button type="button" class="how inst" data-install id="instC" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg>' + L('نزّل التطبيق', 'Get the app') + '</button>' + '<button type="button" class="how" data-intro><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>' + t('howTo') + '</button>' + T.trust.map((x, i) => '<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">' + ic[i] + '</svg>' + x[lang === 'ar' ? 0 : 1] + '</span>').join('');
   $('#side').innerHTML = '<h3>' + t('cats') + '</h3>' + [{ k: 'all', ar: 'كل المنتجات', en: 'All products', img: 'p1366594' }, ...CATS].map((c) => '<button type="button" data-cat="' + c.k + '"><img src="../khayrat/img/' + c.img + '.webp" alt="" loading="lazy">' + L(c.ar, c.en) + '</button>').join('');
   $('#cats').innerHTML = CATS.map((c) => '<button class="cat" type="button" data-cat="' + c.k + '"><img src="../khayrat/img/' + c.img + '.webp" alt="" loading="lazy">' + L(c.ar, c.en) + '</button>').join('');
   $('#ex').innerHTML = (lang === 'ar' ? ['2 خبز', 'كيلو بندورة', 'لبنة', 'نص كيلو موز', 'زيت زيتون', 'بيض', 'محارم'] : ['2 bread', '1 kg tomatoes', 'labneh', 'olive oil', 'eggs']).map((x) => '<button type="button">' + x + '</button>').join('');
@@ -719,13 +722,16 @@ const pull = () => { if (!document.hidden) { loadSt(); loadLive() } }; pull(); s
 let want = 0, wantT = 0;
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isAnd = /android/i.test(navigator.userAgent), inApp = isAnd && /; wv\)|FBAN|FBAV|Instagram|Firefox/i.test(navigator.userAgent);
+const isAnd = /android/i.test(navigator.userAgent), fromI = /[?&]install=1/.test(location.search);
+const inApp = isAnd && !fromI && (/; wv\)|FBAN|FBAV|Instagram|Firefox/i.test(navigator.userAgent) || /^android-app:/.test(document.referrer));
+const toChrome = () => { const u = location.host + location.pathname + '?install=1'; location.href = 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent('https://' + u) + ';end' };
+let viaC = false;
 /* button states: normal, preparing (tapped before the browser is ready), ready */
-function getBtn() { const w = want && !window.bip, ok = want && window.bip; document.querySelectorAll('[data-install]').forEach((b) => { b.classList.toggle('wait', !!w); b.classList.toggle('rdy', !!ok); b.textContent = w ? L('عم يجهز', 'Preparing') : ok ? L('ثبّت هلّق', 'Install now') : t('appGet') }); const s = $('#appc small'); if (s) s.textContent = w ? L('كمّل تسوّق، ثواني وبيصير جاهز', 'Keep shopping, ready in seconds') : ok ? L('جاهز! كبسة وحدة وبينزل', 'Ready! One tap and it is yours') : t('appS') }
+function getBtn() { const w = want && !window.bip, ok = want && window.bip; document.querySelectorAll('.appc [data-install]').forEach((b) => { b.classList.toggle('wait', !!w); b.classList.toggle('rdy', !!ok); b.textContent = w ? L('عم يجهز', 'Preparing') : ok ? L('ثبّت هلّق', 'Install now') : viaC ? L('كمّل بـ Chrome', 'Open in Chrome') : t('appGet') }); const s = $('#appc small'); if (s) s.textContent = w ? L('كمّل تسوّق، ثواني وبيصير جاهز', 'Keep shopping, ready in seconds') : ok ? L('جاهز! كبسة وحدة وبينزل', 'Ready! One tap and it is yours') : viaC ? L('التنزيل بيكمّل من هونيك', 'The install finishes there') : t('appS') }
 function appCard() {
-  let no = 0; try { no = +localStorage.getItem('mp_app_no') || 0 } catch (e) {}
+  let no = 0; try { no = +localStorage.getItem('mp_app_no2') || 0 } catch (e) {}
   const show = !standalone() && Date.now() - no > 3 * 864e5 && (window.bip || isIOS || isAnd);
-  $('#appc').classList.toggle('on', !!show);
+  $('#appc').classList.toggle('on', !!show || !!want); const ic = $('#instC'); if (ic) ic.hidden = standalone() || !(window.bip || isIOS || isAnd);
   pushCard();
 }
 function pushCard() {}
@@ -745,19 +751,23 @@ async function go() {
 function doInstall() {
   if (window.bip) return go();
   if (isIOS) return iosHelp();
-  if (inApp) { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; return }
-  if (want) return; want = Date.now(); getBtn(); clearTimeout(wantT);
-  wantT = setTimeout(async () => { let has = []; try { has = await navigator.getInstalledRelatedApps() } catch (e) {} want = 0; getBtn(); if (has.length) $('#appc').classList.remove('on'); toast(has.length ? L('التطبيق نازل عندك، بتلاقيه على شاشتك', 'You already have the app on your home screen') : L('ما جهز بعد. جرّب كمان مرة بعد شوي', 'Not ready yet. Try again in a moment')) }, 60000);
+  if (inApp || viaC) return toChrome();
+  if (want) return; want = Date.now(); appCard(); getBtn(); const r = $('#appc').getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) $('#appc').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  clearTimeout(wantT); wantT = setTimeout(async () => { let has = []; try { has = await navigator.getInstalledRelatedApps() } catch (e) {} want = 0;
+    if (has.length) { $('#appc').classList.remove('on'); return toast(L('التطبيق نازل عندك، بتلاقيه على شاشتك', 'You already have the app on your home screen')) }
+    if (!fromI) viaC = true; else toast(L('ما جهز بعد. جرّب كمان مرة بعد شوي', 'Not ready yet. Try again in a moment')); getBtn() }, 40000);
 }
 setTimeout(getBtn);
+/* arrived from the button in another app: get ready by itself */
+if (fromI && isAnd && !standalone()) setTimeout(() => { if (!$('#introS').classList.contains('on')) doInstall() }, 900);
 window.onbip = () => { appCard(); getBtn(); if (want) go() };
 addEventListener('appinstalled', () => { window.bip = null; want = 0; $('#appc').classList.remove('on'); toast(t('appDone')) });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-install]')) doInstall() });
-$('#appNo').addEventListener('click', () => { try { localStorage.setItem('mp_app_no', Date.now()) } catch (e) {} $('#appc').classList.remove('on'); toast(t('appLater')) });
+$('#appNo').addEventListener('click', () => { try { localStorage.setItem('mp_app_no2', Date.now()) } catch (e) {} $('#appc').classList.remove('on'); toast(t('appLater')) });
 appCard();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 (() => { const o = new URLSearchParams(location.search).get('open'); if (o === 'list') setTimeout(() => $('#listBtn') && $('#listBtn').click(), 400); if (o === 'cart') setTimeout(() => openS('#cartS'), 400) })();
-(() => { let seen = null; try { seen = localStorage.getItem('mp_seen') } catch (e) {} if (!seen) setTimeout(openIntro, 700) })();
+(() => { let seen = null; try { seen = localStorage.getItem('mp_seen') } catch (e) {} if (!seen && !fromI) setTimeout(openIntro, 700) })();
 </script>
 </body>
 </html>
