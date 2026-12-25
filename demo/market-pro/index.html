@@ -719,19 +719,16 @@ renderStatic(); refresh();
 const pull = () => { if (!document.hidden) { loadSt(); loadLive() } }; pull(); setInterval(pull, 20000); document.addEventListener('visibilitychange', pull); addEventListener('pageshow', (e) => { if (e.persisted) { sending = false; try { cart = JSON.parse(localStorage.getItem('mp_cart') || '{}') } catch (x) {} refresh(); pull() } });
 (() => { const cs = $('.catsec'), fc = $('#fcat'); let on = false; const chk = () => { const v = cs.getBoundingClientRect().bottom < 70; if (v !== on) { on = v; fc.classList.toggle('on', v) } }; addEventListener('scroll', chk, { passive: true }); chk() })();
 /* ---- installable app (PWA) ---- */
-let want = 0, wantT = 0;
+
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isAnd = /android/i.test(navigator.userAgent), fromI = /[?&]install=1/.test(location.search);
-const inApp = isAnd && !fromI && (/; wv\)|FBAN|FBAV|Instagram|Firefox/i.test(navigator.userAgent) || /^android-app:/.test(document.referrer));
-const toChrome = () => { const u = location.host + location.pathname + '?install=1'; location.href = 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent('https://' + u) + ';end' };
-let viaC = false;
-/* button states: normal, preparing (tapped before the browser is ready), ready */
-function getBtn() { const w = want && !window.bip, ok = want && window.bip; document.querySelectorAll('.appc [data-install]').forEach((b) => { b.classList.toggle('wait', !!w); b.classList.toggle('rdy', !!ok); b.textContent = w ? L('عم يجهز', 'Preparing') : ok ? L('ثبّت هلّق', 'Install now') : viaC ? L('كمّل بـ Chrome', 'Open in Chrome') : t('appGet') }); const s = $('#appc small'); if (s) s.textContent = w ? L('كمّل تسوّق، ثواني وبيصير جاهز', 'Keep shopping, ready in seconds') : ok ? L('جاهز! كبسة وحدة وبينزل', 'Ready! One tap and it is yours') : viaC ? L('التنزيل بيكمّل من هونيك', 'The install finishes there') : t('appS') }
+const isAnd = /android/i.test(navigator.userAgent), inApp = isAnd && /; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent), APK = new URL('khayrat.apk', location.href).href;
+let got = false;
+function getBtn() { document.querySelectorAll('.appc [data-install]').forEach((b) => { b.textContent = got ? L('نزّلو مرة تانية', 'Download again') : t('appGet') }); const s = $('#appc small'); if (s) s.textContent = got ? L('نزل! افتح الملف من الإشعارات فوق', 'Downloaded! Open it from your notifications') : t('appS') }
 function appCard() {
   let no = 0; try { no = +localStorage.getItem('mp_app_no2') || 0 } catch (e) {}
   const show = !standalone() && Date.now() - no > 3 * 864e5 && (window.bip || isIOS || isAnd);
-  $('#appc').classList.toggle('on', !!show || !!want); const ic = $('#instC'); if (ic) ic.hidden = standalone() || !(window.bip || isIOS || isAnd);
+  $('#appc').classList.toggle('on', !!show || got); const ic = $('#instC'); if (ic) ic.hidden = standalone() || !(window.bip || isIOS || isAnd);
   pushCard();
 }
 function pushCard() {}
@@ -744,30 +741,26 @@ function iosHelp() {
     : '<li hidden>' + L('اكبس قائمة المتصفّح', 'Open the browser menu') + menu + L('فوق', 'at the top') + '</li><li>' + L('اختار', 'Choose') + ' <b>' + L('«تثبيت التطبيق»', '“Install app”') + '</b> ' + L('أو «إضافة إلى الشاشة الرئيسية»', 'or “Add to Home screen”') + '</li><li>' + L('اكبس', 'Tap') + ' <b>' + L('«تثبيت»', '“Install”') + '</b></li>') + '</ol>';
   openS('#iosS');
 }
-async function go() {
-  const e = window.bip; try { await e.prompt() } catch (x) { return getBtn() }
-  window.bip = null; want = 0; clearTimeout(wantT); getBtn(); const c = await e.userChoice; if (c && c.outcome === 'accepted') { $('#appc').classList.remove('on'); toast(L('عم ينزل التطبيق على شاشتك…', 'Installing the app…')) }
+function getApk() {
+  if (inApp) location.href = 'intent://' + APK.replace('https://', '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(APK) + ';end';
+  else { const a = document.createElement('a'); a.href = APK; a.download = 'khayrat.apk'; document.body.append(a); a.click(); a.remove() }
+  got = true; appCard(); getBtn(); const r = $('#appc').getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) $('#appc').scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
-function doInstall() {
-  if (window.bip) return go();
+async function doInstall() {
+  const e = window.bip;
+  if (e) { try { await e.prompt(); window.bip = null; const c = await e.userChoice; if (c && c.outcome === 'accepted') { $('#appc').classList.remove('on'); toast(L('عم ينزل التطبيق على شاشتك…', 'Installing the app…')) } return } catch (x) { window.bip = null } }
   if (isIOS) return iosHelp();
-  if (inApp || viaC) return toChrome();
-  if (want) return; want = Date.now(); appCard(); getBtn(); const r = $('#appc').getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) $('#appc').scrollIntoView({ block: 'center', behavior: 'smooth' });
-  clearTimeout(wantT); wantT = setTimeout(async () => { let has = []; try { has = await navigator.getInstalledRelatedApps() } catch (e) {} want = 0;
-    if (has.length) { $('#appc').classList.remove('on'); return toast(L('التطبيق نازل عندك، بتلاقيه على شاشتك', 'You already have the app on your home screen')) }
-    if (!fromI) viaC = true; else toast(L('ما جهز بعد. جرّب كمان مرة بعد شوي', 'Not ready yet. Try again in a moment')); getBtn() }, 40000);
+  if (isAnd) return getApk();
 }
 setTimeout(getBtn);
-/* arrived from the button in another app: get ready by itself */
-if (fromI && isAnd && !standalone()) setTimeout(() => { if (!$('#introS').classList.contains('on')) doInstall() }, 900);
-window.onbip = () => { appCard(); getBtn(); if (want) go() };
-addEventListener('appinstalled', () => { window.bip = null; want = 0; $('#appc').classList.remove('on'); toast(t('appDone')) });
+window.onbip = () => appCard();
+addEventListener('appinstalled', () => { window.bip = null; got = false; $('#appc').classList.remove('on'); toast(t('appDone')) });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-install]')) doInstall() });
 $('#appNo').addEventListener('click', () => { try { localStorage.setItem('mp_app_no2', Date.now()) } catch (e) {} $('#appc').classList.remove('on'); toast(t('appLater')) });
 appCard();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 (() => { const o = new URLSearchParams(location.search).get('open'); if (o === 'list') setTimeout(() => $('#listBtn') && $('#listBtn').click(), 400); if (o === 'cart') setTimeout(() => openS('#cartS'), 400) })();
-(() => { let seen = null; try { seen = localStorage.getItem('mp_seen') } catch (e) {} if (!seen && !fromI) setTimeout(openIntro, 700) })();
+(() => { let seen = null; try { seen = localStorage.getItem('mp_seen') } catch (e) {} if (!seen) setTimeout(openIntro, 700) })();
 </script>
 </body>
 </html>

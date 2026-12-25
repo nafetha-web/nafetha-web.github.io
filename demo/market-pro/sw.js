@@ -1,9 +1,9 @@
 /* market pro: works on weak connections, and tells the customer about their own order */
-const V = 'mp-v1', API = 'https://market-pro-demo-api.nafetha-web.workers.dev';
+const V = 'mp-v2', API = 'https://market-pro-demo-api.nafetha-web.workers.dev';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('mp-') && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
-  const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || (u.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) && !(u.origin === API && u.pathname.startsWith('/img/')))) return;
+  const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.pathname.endsWith('.apk') || (u.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) && !(u.origin === API && u.pathname.startsWith('/img/')))) return;
   const put = (res) => { if (res && res.ok) { const c = res.clone(); caches.open(V).then((ca) => ca.put(r, c)) } return res };
   const still = u.pathname.includes('/img/') || u.hostname.includes('gstatic');
   e.respondWith(still ? caches.match(r).then((m) => m || fetch(r).then(put)) : fetch(r).then(put).catch(() => caches.match(r, { ignoreSearch: true })));
