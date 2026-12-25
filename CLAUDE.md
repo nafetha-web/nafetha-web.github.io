@@ -12,6 +12,7 @@ Hadi يشتغل من تلفونه فقط، وبده ردود بالعربي ال
 - نموذج مطعم «حار ب حار» (عراقي، توصيل واتساب): /demo/7arb7ar/ (نوفمبر 2026، بانتظار صور أصلية + رقم تاني + لينك Google Maps).
 - نماذج demo: /demo/* (rayhan, chalet, khayrat, dietitian, ...)، المطاعم Pro: rayhan + rayhan-kitchen/admin/points.
 - نموذج السوبرماركت المتطوّر (ديسمبر 2026): /demo/market-pro/ (زبون) و /demo/market-pro/staff/ (موظفين: تجهيز، بديل بموافقة الزبون، وزن حقيقي، إدخال أصناف بالباركود). معزول عن حسيب: Worker `market-pro-demo-api` + D1 `market-pro-demo-db`. الرمز مش هون، انعطى لـHadi بالمحادثة.
+- تطبيق أندرويد (APK) للنموذج: demo/market-pro/khayrat.apk، package com.nafetha.khayrat، TWA بيفتح الموقع (بيتحدّث مع الموقع). الربط بـ .well-known/assetlinks.json (لازم _config.yml). مفتاح التوقيع + المصدر عند Hadi بملف khayrat-app-key-backup.zip (مش بالـrepo أبداً).
 - نموذج الريان (ماركت + ملحمة + فرن + سناك): /demo/alrayan/.
 - API مشترك: Worker `nafetha-api` + D1 `nafetha-db` (جداول orders, calls, stores[rayhan,hasib,crazypasta], customers, lorders, ledger).
 - صفحة التقرير: /report/ (رمز المتجر + كلمة السر → زوار وطلبات واتساب + رسالة شهرية للزبون). ?s=rayhan بيعبّي الرمز. نسخة artifact: "تقرير الطلبات".
