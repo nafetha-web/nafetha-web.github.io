@@ -19,6 +19,7 @@
 <link rel="icon" href="../khayrat/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../khayrat/img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* catch the browser install offer as early as possible */ window.bip = null; addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.bip = e; window.onbip && window.onbip() });</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="خيرات">
@@ -325,6 +326,8 @@ main { min-width: 0; padding-top: 16px; display: flex; flex-direction: column; g
 .foot a { color: var(--brand); font-weight: 600 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 img[src*="workers.dev/img/"] { object-fit: contain !important; background: #fff }
+.appc .get { min-height: 44px; min-width: 74px; transition: background .2s } .appc .get.wait { background: rgba(255,255,255,.2); color: #fff; display: inline-flex; align-items: center; gap: 7px } .appc .get.wait::before { content: ""; width: 15px; height: 15px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; animation: gsp .8s linear infinite } @keyframes gsp { to { transform: rotate(1turn) } }
+.appc .get.rdy { background: #F3B53A; color: #14281C; animation: grd 1.1s ease-in-out infinite alternate } @keyframes grd { to { box-shadow: 0 0 0 7px rgba(243,181,58,.28) } }
 </style>
 </head>
 <body>
@@ -713,12 +716,15 @@ renderStatic(); refresh();
 const pull = () => { if (!document.hidden) { loadSt(); loadLive() } }; pull(); setInterval(pull, 20000); document.addEventListener('visibilitychange', pull); addEventListener('pageshow', (e) => { if (e.persisted) { sending = false; try { cart = JSON.parse(localStorage.getItem('mp_cart') || '{}') } catch (x) {} refresh(); pull() } });
 (() => { const cs = $('.catsec'), fc = $('#fcat'); let on = false; const chk = () => { const v = cs.getBoundingClientRect().bottom < 70; if (v !== on) { on = v; fc.classList.toggle('on', v) } }; addEventListener('scroll', chk, { passive: true }); chk() })();
 /* ---- installable app (PWA) ---- */
-let deferredI = null;
+let want = 0, wantT = 0;
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAnd = /android/i.test(navigator.userAgent), inApp = isAnd && /; wv\)|FBAN|FBAV|Instagram|Firefox/i.test(navigator.userAgent);
+/* button states: normal, preparing (tapped before the browser is ready), ready */
+function getBtn() { const w = want && !window.bip, ok = want && window.bip; document.querySelectorAll('[data-install]').forEach((b) => { b.classList.toggle('wait', !!w); b.classList.toggle('rdy', !!ok); b.textContent = w ? L('عم يجهز', 'Preparing') : ok ? L('ثبّت هلّق', 'Install now') : t('appGet') }); const s = $('#appc small'); if (s) s.textContent = w ? L('كمّل تسوّق، ثواني وبيصير جاهز', 'Keep shopping, ready in seconds') : ok ? L('جاهز! كبسة وحدة وبينزل', 'Ready! One tap and it is yours') : t('appS') }
 function appCard() {
   let no = 0; try { no = +localStorage.getItem('mp_app_no') || 0 } catch (e) {}
-  const show = !standalone() && Date.now() - no > 3 * 864e5 && (deferredI || isIOS || /android/i.test(navigator.userAgent));
+  const show = !standalone() && Date.now() - no > 3 * 864e5 && (window.bip || isIOS || isAnd);
   $('#appc').classList.toggle('on', !!show);
   pushCard();
 }
@@ -728,16 +734,24 @@ function iosHelp() {
   const plus = '<span style="color:var(--ink)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
   const menu = '<span style="color:var(--ink)"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>';
   $('#iosB').innerHTML = '<div class="pv"><img src="../khayrat/img/icon-192.png" alt=""><div><b>' + L('خيرات ماركت', 'Khayrat Market') + '</b><br><small style="color:var(--mute)">' + t('appS') + '</small></div></div><ol>' + (isIOS
-    ? '<li>' + L('اكبس زر المشاركة', 'Tap the Share button') + share + L('تحت بـ Safari', 'at the bottom of Safari') + '</li><li>' + L('نزّل واختار', 'Scroll and choose') + plus + '<b>' + L('«إضافة إلى الشاشة الرئيسية»', '“Add to Home Screen”') + '</b></li><li>' + L('اكبس', 'Tap') + ' <b>' + L('«إضافة»', '“Add”') + '</b> ' + L('فوق، وخلص!', 'at the top, and you are done!') + '</li>'
-    : '<li>' + L('اكبس قائمة المتصفّح', 'Open the browser menu') + menu + L('فوق', 'at the top') + '</li><li>' + L('اختار', 'Choose') + ' <b>' + L('«تثبيت التطبيق»', '“Install app”') + '</b> ' + L('أو «إضافة إلى الشاشة الرئيسية»', 'or “Add to Home screen”') + '</li><li>' + L('اكبس', 'Tap') + ' <b>' + L('«تثبيت»', '“Install”') + '</b></li>') + '</ol>';
+    ? '<li>' + L('اكبس ⋯ حد العنوان، وبعدا مشاركة', 'Tap ⋯ next to the address, then Share') + share + '</li><li>' + L('نزّل واختار', 'Scroll and choose') + plus + '<b>' + L('«إضافة إلى الشاشة الرئيسية»', '“Add to Home Screen”') + '</b></li><li>' + L('اكبس', 'Tap') + ' <b>' + L('«إضافة»', '“Add”') + '</b> ' + L('فوق، وخلص!', 'at the top, and you are done!') + '</li>'
+    : '<li hidden>' + L('اكبس قائمة المتصفّح', 'Open the browser menu') + menu + L('فوق', 'at the top') + '</li><li>' + L('اختار', 'Choose') + ' <b>' + L('«تثبيت التطبيق»', '“Install app”') + '</b> ' + L('أو «إضافة إلى الشاشة الرئيسية»', 'or “Add to Home screen”') + '</li><li>' + L('اكبس', 'Tap') + ' <b>' + L('«تثبيت»', '“Install”') + '</b></li>') + '</ol>';
   openS('#iosS');
 }
-async function doInstall() {
-  if (deferredI) { deferredI.prompt(); const r = await deferredI.userChoice; deferredI = null; if (r && r.outcome === 'accepted') { $('#appc').classList.remove('on'); toast(t('appDone')) } return }
-  iosHelp();
+async function go() {
+  const e = window.bip; try { await e.prompt() } catch (x) { return getBtn() }
+  window.bip = null; want = 0; clearTimeout(wantT); getBtn(); const c = await e.userChoice; if (c && c.outcome === 'accepted') { $('#appc').classList.remove('on'); toast(L('عم ينزل التطبيق على شاشتك…', 'Installing the app…')) }
 }
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredI = e; appCard() });
-addEventListener('appinstalled', () => { $('#appc').classList.remove('on'); toast(t('appDone')) });
+function doInstall() {
+  if (window.bip) return go();
+  if (isIOS) return iosHelp();
+  if (inApp) { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; return }
+  if (want) return; want = Date.now(); getBtn(); clearTimeout(wantT);
+  wantT = setTimeout(async () => { let has = []; try { has = await navigator.getInstalledRelatedApps() } catch (e) {} want = 0; getBtn(); if (has.length) $('#appc').classList.remove('on'); toast(has.length ? L('التطبيق نازل عندك، بتلاقيه على شاشتك', 'You already have the app on your home screen') : L('ما جهز بعد. جرّب كمان مرة بعد شوي', 'Not ready yet. Try again in a moment')) }, 60000);
+}
+setTimeout(getBtn);
+window.onbip = () => { appCard(); getBtn(); if (want) go() };
+addEventListener('appinstalled', () => { window.bip = null; want = 0; $('#appc').classList.remove('on'); toast(t('appDone')) });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-install]')) doInstall() });
 $('#appNo').addEventListener('click', () => { try { localStorage.setItem('mp_app_no', Date.now()) } catch (e) {} $('#appc').classList.remove('on'); toast(t('appLater')) });
 appCard();

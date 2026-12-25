@@ -1,24 +1,81 @@
 {
-  "name": "خيرات ماركت | Khayrat Market",
-  "short_name": "خيرات",
-  "description": "أغراض البيت لباب البيت: خضرة، ألبان، لحوم، مونة ومنظّفات.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./?source=app",
-  "scope": "./",
-  "id": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F5F3EC",
-  "theme_color": "#1E6B45",
-  "categories": ["shopping", "food"],
-  "icons": [
-    { "src": "../khayrat/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "../khayrat/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "../khayrat/img/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "shortcuts": [
-    { "name": "الصق قائمتك", "short_name": "قائمتي", "url": "./?source=app&open=list", "icons": [{ "src": "../khayrat/img/icon-192.png", "sizes": "192x192" }] },
-    { "name": "سلّتي", "url": "./?source=app&open=cart", "icons": [{ "src": "../khayrat/img/icon-192.png", "sizes": "192x192" }] }
-  ]
+ "name": "خيرات ماركت | Khayrat Market",
+ "short_name": "خيرات",
+ "description": "أغراض البيت لباب البيت: خضرة، ألبان، لحوم، مونة ومنظّفات.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./?source=app",
+ "scope": "./",
+ "id": "/demo/market-pro/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F5F3EC",
+ "theme_color": "#1E6B45",
+ "categories": [
+  "shopping",
+  "food"
+ ],
+ "icons": [
+  {
+   "src": "../khayrat/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../khayrat/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "../khayrat/img/icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "الصق قائمتك",
+   "short_name": "قائمتي",
+   "url": "./?source=app&open=list",
+   "icons": [
+    {
+     "src": "../khayrat/img/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "سلّتي",
+   "url": "./?source=app&open=cart",
+   "icons": [
+    {
+     "src": "../khayrat/img/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://nafetha-web.com/demo/market-pro/manifest.webmanifest"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shot-1.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "كل أغراض البيت"
+  },
+  {
+   "src": "shot-2.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "تابع طلبك لحظة بلحظة"
+  }
+ ]
 }
